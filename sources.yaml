@@ -1,0 +1,211 @@
+# 自建统一 Geodata 规则库配置（同源编译 .srs / .dat / Shadowrocket .list & DOMAIN-SET）
+# 修改此文件或 custom/ 下自定义规则后，推送至 main 分支即自动触发 GitHub Actions 编译并发布至 release 分支。
+
+repo: xiaoyonghaoe/geo-rules
+branch: release
+shadowrocket_base_url: https://cdn.jsdelivr.net/gh/xiaoyonghaoe/geo-rules@release
+
+# 严格三端一致：统一剔除 Shadowrocket RULE-SET 不支持的 regexp 正则规则，
+# 并执行父子域名剪枝 + IPv4/IPv6 CIDR 合并，确保 sing-box(.srs) / Xray(.dat) / Shadowrocket(.list) 100% 等价。
+strict_parity: true
+
+geosite:
+  # ── 直连 / 局域网 / 国内常用 ──
+  - code: netbird
+    label: NetBird 虚拟局域网域名
+    group: 直连
+    sources:
+      - file: custom/geosite/netbird.txt
+
+  - code: lan
+    label: 局域网与本地保留域名
+    group: 直连
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list
+        format: surge-list
+    include: [netbird]
+
+  - code: wechat
+    label: 微信服务
+    group: 直连
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/WeChat/WeChat.list
+        format: surge-list
+
+  - code: tencent
+    label: 腾讯服务
+    group: 直连
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Tencent/Tencent.list
+        format: surge-list
+
+  # ── 广告拦截 ──
+  - code: advertising
+    label: 广告拦截
+    group: 拦截
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Advertising/Advertising.list
+        format: surge-list
+
+  # ── AI 服务 ──
+  - code: openai
+    label: OpenAI / ChatGPT
+    group: AI 服务
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/OpenAI/OpenAI.list
+        format: surge-list
+
+  - code: claude
+    label: Claude / Anthropic
+    group: AI 服务
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Claude/Claude.list
+        format: surge-list
+
+  - code: gemini
+    label: Google Gemini
+    group: AI 服务
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Gemini/Gemini.list
+        format: surge-list
+
+  - code: copilot
+    label: GitHub Copilot / Bing AI
+    group: AI 服务
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Copilot/Copilot.list
+        format: surge-list
+
+  - code: ai
+    label: AI 服务合集（OpenAI/Claude/Gemini/Copilot）
+    group: AI 服务
+    include: [openai, claude, gemini, copilot]
+
+  # ── 视频 / 流媒体 ──
+  - code: youtube
+    label: YouTube
+    group: 流媒体
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list
+        format: surge-list
+
+  - code: disney
+    label: Disney+
+    group: 流媒体
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Disney/Disney.list
+        format: surge-list
+
+  - code: netflix
+    label: Netflix
+    group: 流媒体
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Netflix/Netflix.list
+        format: surge-list
+
+  # ── 币圈 ──
+  - code: crypto
+    label: 币圈综合（含自定义补充）
+    group: 币圈
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Crypto/Crypto.list
+        format: surge-list
+      - file: custom/geosite/crypto-extra.txt
+
+  - code: binance
+    label: Binance 币安
+    group: 币圈
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Binance/Binance.list
+        format: surge-list
+
+  - code: okx
+    label: OKX 欧易
+    group: 币圈
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/OKX/OKX.list
+        format: surge-list
+
+  # ── 国际大厂与通讯 ──
+  - code: apple
+    label: Apple 苹果服务
+    group: 国际服务
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Apple/Apple.list
+        format: surge-list
+
+  - code: google
+    label: Google 谷歌服务
+    group: 国际服务
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Google/Google.list
+        format: surge-list
+
+  - code: microsoft
+    label: Microsoft 微软服务
+    group: 国际服务
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Microsoft/Microsoft.list
+        format: surge-list
+
+  - code: telegram
+    label: Telegram 电报域名
+    group: 通讯
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list
+        format: surge-list
+
+  # ── 国内总表 & 国外总表（自动剔除冲突的代理组域名，避免小火箭走代理却撞上服务端拒绝） ──
+  - code: cn
+    label: 中国大陆直连域名
+    group: 直连
+    domainset: true
+    sources:
+      - url: https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
+        format: domainset
+    exclude: [ai, youtube, disney, netflix, crypto, binance, okx, google, telegram]
+
+  - code: geolocation-!cn
+    label: 非中国大陆代理域名
+    group: 代理
+    domainset: true
+    sources:
+      - url: https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/proxy.txt
+        format: domainset
+    exclude: [cn, lan, wechat, tencent]
+
+geoip:
+  - code: private
+    label: 局域网 / 私有保留 IP（含 NetBird）
+    group: 直连
+    sources:
+      - file: custom/geoip/private.txt
+      - file: custom/geoip/netbird.txt
+
+  - code: lan
+    label: 局域网 IP（含 Lan.list 与 NetBird）
+    group: 直连
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list
+        format: surge-list
+    include: [private]
+
+  - code: telegram
+    label: Telegram 电报 IP 段
+    group: 通讯
+    sources:
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list
+        format: surge-list
+
+  - code: cn
+    label: 中国大陆 IP（IPv4 + IPv6 聚合）
+    group: 直连
+    sources:
+      - url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/cn.txt
+        format: cidr
+    exclude: [telegram]
+
+shadowrocket_confs:
+  - name: 默认完整配置 (shadowrocket.conf)
+    template: templates/shadowrocket.conf.tmpl
+    output: shadowrocket.conf

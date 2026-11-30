@@ -1,0 +1,69 @@
+name: Build and Publish Geo Rules
+
+on:
+  schedule:
+    # 每天北京时间 04:00 (UTC 20:00) 自动拉取上游并重新编译发布
+    - cron: "0 20 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "sources.yaml"
+      - "custom/**"
+      - "templates/**"
+      - "cmd/**"
+      - ".github/workflows/build-geo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SING_BOX_VERSION: "1.12.22"
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Install sing-box CLI
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/SagerNet/sing-box/releases/download/v${SING_BOX_VERSION}/sing-box-${SING_BOX_VERSION}-linux-amd64.tar.gz" -o /tmp/sing-box.tar.gz
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp
+          sudo install -m 0755 "/tmp/sing-box-${SING_BOX_VERSION}-linux-amd64/sing-box" /usr/local/bin/sing-box
+          sing-box version
+
+      - name: Run unit tests
+        run: go test -v ./...
+
+      - name: Build .srs, .dat, Shadowrocket rules and manifest.json
+        run: |
+          set -euo pipefail
+          VERSION="$(date -u +%Y.%m.%d-%H%M)"
+          go run ./cmd/geobuild \
+            -config sources.yaml \
+            -out dist \
+            -version "${VERSION}" \
+            -sing-box /usr/local/bin/sing-box
+          ls -la dist dist/dat dist/srs/geosite dist/srs/geoip dist/shadowrocket/geosite dist/shadowrocket/geoip
+
+      - name: Publish dist/ to orphan release branch
+        run: |
+          set -euo pipefail
+          VERSION="$(jq -r .version dist/manifest.json)"
+          WORK="$(mktemp -d)"
+          cp -a dist/. "${WORK}/"
+          cd "${WORK}"
+          git init -b release
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore(release): build geo-rules ${VERSION}"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/release

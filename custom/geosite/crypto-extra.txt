@@ -1,0 +1,3 @@
+domain:long.xyz
+domain:aicoin.com
+domain:aicoinstorge.com

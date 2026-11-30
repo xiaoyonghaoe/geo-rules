@@ -1,0 +1,188 @@
+package main
+
+import (
+	"encoding/json"
+	"net/netip"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestParserStrictParityAndPruning(t *testing.T) {
+	ir := newRuleSetIR()
+	sample := `
+# mixed upstream formats
+DOMAIN-SUFFIX,baidu.com
+DOMAIN-SUFFIX,sub.baidu.com
+DOMAIN,www.baidu.com
+DOMAIN,exact.only.com
+DOMAIN-KEYWORD,openai
+DOMAIN-REGEX,^ad[0-9]+\.bad\.com$
+full:api.example.org
+domain:example.org
+regexp:^foo.*bar$
++.clash-style.net
+`
+	parseSourceContent("geosite", "auto", "", []byte(sample), ir)
+	final := ir.Finalize("geosite", true)
+
+	if final.DroppedRegex != 2 {
+		t.Fatalf("DroppedRegex = %d, want 2", final.DroppedRegex)
+	}
+	if len(final.Regex) != 0 {
+		t.Fatalf("strict_parity must drop regexes, got %v", final.Regex)
+	}
+	// sub.baidu.com and www.baidu.com must be pruned by baidu.com; api.example.org pruned by example.org.
+	wantSuffix := []string{"baidu.com", "clash-style.net", "example.org"}
+	if strings.Join(final.Suffix, ",") != strings.Join(wantSuffix, ",") {
+		t.Fatalf("Suffix = %v, want %v", final.Suffix, wantSuffix)
+	}
+	wantFull := []string{"exact.only.com"}
+	if strings.Join(final.Full, ",") != strings.Join(wantFull, ",") {
+		t.Fatalf("Full = %v, want %v", final.Full, wantFull)
+	}
+	if len(final.Keyword) != 1 || final.Keyword[0] != "openai" {
+		t.Fatalf("Keyword = %v", final.Keyword)
+	}
+	if final.Count() != final.ShadowrocketCount() {
+		t.Fatalf("strict_parity counts diverged: %d vs %d", final.Count(), final.ShadowrocketCount())
+	}
+}
+
+func TestCIDRAggregationV4AndV6(t *testing.T) {
+	ir := newRuleSetIR()
+	sample := `
+IP-CIDR,1.0.0.0/24,no-resolve
+1.0.1.0/24
+1.0.0.128/25
+IP-CIDR6,2001:db8:0::/48,no-resolve
+2001:db8:1::/48
+`
+	parseSourceContent("geoip", "auto", "", []byte(sample), ir)
+	final := ir.Finalize("geoip", true)
+	if len(final.CIDRs) != 2 {
+		t.Fatalf("CIDRs = %v, want 2 merged prefixes", final.CIDRs)
+	}
+	if final.CIDRs[0] != netip.MustParsePrefix("1.0.0.0/23") {
+		t.Fatalf("v4 merged = %v, want 1.0.0.0/23", final.CIDRs[0])
+	}
+	if final.CIDRs[1] != netip.MustParsePrefix("2001:db8::/47") {
+		t.Fatalf("v6 merged = %v, want 2001:db8::/47", final.CIDRs[1])
+	}
+}
+
+func TestEndToEndBuildWithExcludeDatShadowrocketAndConf(t *testing.T) {
+	dir := t.TempDir()
+	mustWrite := func(rel, content string) {
+		p := filepath.Join(dir, rel)
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	mustWrite("custom/openai.txt", "domain:openai.com\ndomain:chatgpt.com\n")
+	mustWrite("custom/cn.txt", "domain:baidu.com\ndomain:openai.com\nregexp:^ignore.*$\n")
+	mustWrite("custom/cn-ip.txt", "1.0.0.0/24\n1.0.1.0/24\n")
+	mustWrite("templates/sr.conf.tmpl", "# {{VERSION}}\nDOMAIN-SET,{{BASE_URL}}/shadowrocket/domainset/cn.txt,DIRECT\nRULE-SET,{{BASE_URL}}/shadowrocket/geoip/cn.list,DIRECT\n")
+	mustWrite("sources.yaml", `
+repo: xiaoyonghaoe/geo-rules
+branch: release
+strict_parity: true
+geosite:
+  - code: openai
+    label: OpenAI
+    group: AI
+    sources:
+      - file: custom/openai.txt
+  - code: cn
+    label: 中国大陆
+    group: 直连
+    domainset: true
+    sources:
+      - file: custom/cn.txt
+    exclude: [openai]
+geoip:
+  - code: cn
+    label: 中国大陆 IP
+    group: 直连
+    sources:
+      - file: custom/cn-ip.txt
+shadowrocket_confs:
+  - name: default
+    template: templates/sr.conf.tmpl
+    output: shadowrocket.conf
+`)
+
+	outDir := filepath.Join(dir, "dist")
+	manifest, err := runBuild(runOptions{
+		ConfigPath: filepath.Join(dir, "sources.yaml"),
+		OutDir:     outDir,
+		Version:    "2026.11.30-test",
+		SkipSRS:    true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if manifest.Dat.Geosite == nil || manifest.Dat.GeoIP == nil {
+		t.Fatalf("missing dat entries: %+v", manifest.Dat)
+	}
+	// Verify cn excluded openai.com and emitted domainset.
+	cnList, err := os.ReadFile(filepath.Join(outDir, "shadowrocket/geosite/cn.list"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(cnList), "openai.com") || !strings.Contains(string(cnList), "DOMAIN-SUFFIX,baidu.com") {
+		t.Fatalf("unexpected cn.list:\n%s", cnList)
+	}
+	cnDS, err := os.ReadFile(filepath.Join(outDir, "shadowrocket/domainset/cn.txt"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(cnDS), ".baidu.com\n") {
+		t.Fatalf("unexpected cn domainset:\n%s", cnDS)
+	}
+	cnIPList, err := os.ReadFile(filepath.Join(outDir, "shadowrocket/geoip/cn.list"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(cnIPList), "IP-CIDR,1.0.0.0/23,no-resolve") {
+		t.Fatalf("unexpected geoip cn.list:\n%s", cnIPList)
+	}
+	confBytes, err := os.ReadFile(filepath.Join(outDir, "shadowrocket/conf/shadowrocket.conf"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(confBytes), "https://cdn.jsdelivr.net/gh/xiaoyonghaoe/geo-rules@release/shadowrocket/domainset/cn.txt") {
+		t.Fatalf("unexpected shadowrocket.conf:\n%s", confBytes)
+	}
+	// Verify manifest.json is valid JSON.
+	rawMF, err := os.ReadFile(filepath.Join(outDir, "manifest.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var parsed Manifest
+	if err := json.Unmarshal(rawMF, &parsed); err != nil {
+		t.Fatal(err)
+	}
+	if len(parsed.Rules.Geosite) != 2 || len(parsed.Rules.GeoIP) != 1 || len(parsed.ShadowrocketConfs) != 1 {
+		t.Fatalf("manifest counts mismatch: %+v", parsed)
+	}
+}
+
+func TestRepoSourcesYAMLValid(t *testing.T) {
+	cfgPath := filepath.Join("..", "..", "sources.yaml")
+	cfg, err := loadBuildConfig(cfgPath)
+	if err != nil {
+		t.Fatalf("sources.yaml invalid: %v", err)
+	}
+	if cfg.Repo != "xiaoyonghaoe/geo-rules" || cfg.Branch != "release" || !cfg.StrictParity {
+		t.Fatalf("unexpected header: %+v", cfg)
+	}
+	if len(cfg.Geosite) < 15 || len(cfg.GeoIP) < 4 || len(cfg.ShadowrocketConfs) != 1 {
+		t.Fatalf("unexpected counts: geosite=%d geoip=%d confs=%d", len(cfg.Geosite), len(cfg.GeoIP), len(cfg.ShadowrocketConfs))
+	}
+}
+
