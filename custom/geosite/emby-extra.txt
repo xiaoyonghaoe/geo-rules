@@ -1,0 +1,4 @@
+# 个人自定义 Emby 域名补充（支持 domain: / full: / keyword:）
+# 例如：
+# domain:my-emby.example.com
+# full:play.my-emby.example.com

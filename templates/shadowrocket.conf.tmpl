@@ -26,6 +26,7 @@ dns-direct-fallback-proxy = true
 🤖 AI服务 [自选] = select, 🏠 家宽节点 [自动], REJECT, DIRECT
 📺 油管专用 [自选] = select, 🚀 默认代理 [自选], PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选], DIRECT
 🎬 流媒体 [自选] = select, 🚀 默认代理 [自选], PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选], DIRECT
+🎞️ Emby 专用 [自选] = select, 🚀 默认代理 [自选], PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选], DIRECT
 💬 电报专用 [自选] = select, 🚀 默认代理 [自选], PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选], DIRECT
 Ⓜ️ 微软服务 [自选] = select, 🚀 默认代理 [自选], PROXY, DIRECT, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选]
 🍎 苹果服务 [自选] = select, DIRECT, 🚀 默认代理 [自选], PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选]
@@ -57,9 +58,10 @@ RULE-SET,{{BASE_URL}}/shadowrocket/geosite/crypto.list,💰 币圈专用 [自选
 RULE-SET,{{BASE_URL}}/shadowrocket/geosite/binance.list,💰 币圈专用 [自选]
 RULE-SET,{{BASE_URL}}/shadowrocket/geosite/okx.list,💰 币圈专用 [自选]
 
-# 6. 流媒体 (Disney+ & Netflix)
+# 6. 流媒体 (Disney+ / Netflix / Emby)
 RULE-SET,{{BASE_URL}}/shadowrocket/geosite/disney.list,🎬 流媒体 [自选]
 RULE-SET,{{BASE_URL}}/shadowrocket/geosite/netflix.list,🎬 流媒体 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/emby.list,🎞️ Emby 专用 [自选]
 
 # 7. 苹果、谷歌、微软服务
 RULE-SET,{{BASE_URL}}/shadowrocket/geosite/apple.list,🍎 苹果服务 [自选]
