@@ -21,7 +21,7 @@ geosite:
     label: 局域网与本地保留域名
     group: 直连
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.list
         format: surge-list
     include: [netbird]
 
@@ -29,22 +29,22 @@ geosite:
     label: 微信服务
     group: 直连
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/WeChat/WeChat.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat.list
         format: surge-list
 
   - code: tencent
     label: 腾讯服务
     group: 直连
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Tencent/Tencent.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Tencent/Tencent.list
         format: surge-list
 
-  # ── 广告拦截 ──
+  # ── 广告拦截（AdvertisingLite 兼顾拦截率与 iOS 内存占用） ──
   - code: advertising
     label: 广告拦截
     group: 拦截
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Advertising/Advertising.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AdvertisingLite/AdvertisingLite.list
         format: surge-list
 
   # ── AI 服务 ──
@@ -52,28 +52,28 @@ geosite:
     label: OpenAI / ChatGPT
     group: AI 服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/OpenAI/OpenAI.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list
         format: surge-list
 
   - code: claude
     label: Claude / Anthropic
     group: AI 服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Claude/Claude.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.list
         format: surge-list
 
   - code: gemini
     label: Google Gemini
     group: AI 服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Gemini/Gemini.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.list
         format: surge-list
 
   - code: copilot
     label: GitHub Copilot / Bing AI
     group: AI 服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Copilot/Copilot.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Copilot/Copilot.list
         format: surge-list
 
   - code: ai
@@ -86,21 +86,21 @@ geosite:
     label: YouTube
     group: 流媒体
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.list
         format: surge-list
 
   - code: disney
     label: Disney+
     group: 流媒体
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Disney/Disney.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Disney/Disney.list
         format: surge-list
 
   - code: netflix
     label: Netflix
     group: 流媒体
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Netflix/Netflix.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix.list
         format: surge-list
 
   # ── 币圈 ──
@@ -108,7 +108,7 @@ geosite:
     label: 币圈综合（含自定义补充）
     group: 币圈
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Crypto/Crypto.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Crypto/Crypto.list
         format: surge-list
       - file: custom/geosite/crypto-extra.txt
 
@@ -116,14 +116,14 @@ geosite:
     label: Binance 币安
     group: 币圈
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Binance/Binance.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Binance/Binance.list
         format: surge-list
 
   - code: okx
     label: OKX 欧易
     group: 币圈
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/OKX/OKX.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OKX/OKX.list
         format: surge-list
 
   # ── 国际大厂与通讯 ──
@@ -131,28 +131,28 @@ geosite:
     label: Apple 苹果服务
     group: 国际服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Apple/Apple.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.list
         format: surge-list
 
   - code: google
     label: Google 谷歌服务
     group: 国际服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Google/Google.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.list
         format: surge-list
 
   - code: microsoft
     label: Microsoft 微软服务
     group: 国际服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Microsoft/Microsoft.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.list
         format: surge-list
 
   - code: telegram
     label: Telegram 电报域名
     group: 通讯
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.list
         format: surge-list
 
   # ── 国内总表 & 国外总表（自动剔除冲突的代理组域名，避免小火箭走代理却撞上服务端拒绝） ──
@@ -186,7 +186,7 @@ geoip:
     label: 局域网 IP（含 Lan.list 与 NetBird）
     group: 直连
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.list
         format: surge-list
     include: [private]
 
@@ -194,7 +194,7 @@ geoip:
     label: Telegram 电报 IP 段
     group: 通讯
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list
+      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.list
         format: surge-list
 
   - code: cn
