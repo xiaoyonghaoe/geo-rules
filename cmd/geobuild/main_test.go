@@ -83,8 +83,8 @@ func TestEndToEndBuildWithExcludeDatShadowrocketAndConf(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	mustWrite("custom/openai.txt", "domain:openai.com\ndomain:chatgpt.com\n")
-	mustWrite("custom/cn.txt", "domain:baidu.com\ndomain:openai.com\nregexp:^ignore.*$\n")
+	mustWrite("custom/openai.txt", "domain:openai.com\ndomain:chatgpt.com\nfull:r.bing.com\n")
+	mustWrite("custom/cn.txt", "domain:baidu.com\ndomain:openai.com\ndomain:r.bing.com\nregexp:^ignore.*$\n")
 	mustWrite("custom/cn-ip.txt", "1.0.0.0/24\n1.0.1.0/24\n")
 	mustWrite("templates/sr.conf.tmpl", "# {{VERSION}}\nDOMAIN-SET,{{BASE_URL}}/shadowrocket/domainset/cn.txt,DIRECT\nRULE-SET,{{BASE_URL}}/shadowrocket/geoip/cn.list,DIRECT\n")
 	mustWrite("sources.yaml", `
@@ -134,7 +134,7 @@ shadowrocket_confs:
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(string(cnList), "openai.com") || !strings.Contains(string(cnList), "DOMAIN-SUFFIX,baidu.com") {
+	if strings.Contains(string(cnList), "openai.com") || strings.Contains(string(cnList), "r.bing.com") || !strings.Contains(string(cnList), "DOMAIN-SUFFIX,baidu.com") {
 		t.Fatalf("unexpected cn.list:\n%s", cnList)
 	}
 	cnDS, err := os.ReadFile(filepath.Join(outDir, "shadowrocket/domainset/cn.txt"))

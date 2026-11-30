@@ -173,7 +173,7 @@ geosite:
     sources:
       - url: https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
         format: domainset
-    exclude: [ai, youtube, disney, netflix, emby, crypto, binance, okx, google, telegram]
+    exclude: [ai, youtube, disney, netflix, emby, crypto, binance, okx, google, microsoft, apple, telegram]
 
   - code: geolocation-!cn
     label: 非中国大陆代理域名

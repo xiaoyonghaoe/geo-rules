@@ -60,6 +60,7 @@ func (r *RuleSetIR) Subtract(excl *RuleSetIR) {
 	}
 	for k := range excl.Full {
 		delete(r.Full, k)
+		delete(r.Suffix, k)
 	}
 	for k := range excl.Suffix {
 		delete(r.Suffix, k)
