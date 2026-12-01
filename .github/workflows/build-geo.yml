@@ -47,17 +47,21 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="$(date -u +%Y.%m.%d-%H%M)"
+          TAG="r-${VERSION}"
           go run ./cmd/geobuild \
             -config sources.yaml \
             -out dist \
             -version "${VERSION}" \
+            -rule-base-url "https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${TAG}" \
             -sing-box /usr/local/bin/sing-box
           ls -la dist dist/dat dist/srs/geosite dist/srs/geoip dist/shadowrocket/geosite dist/shadowrocket/geoip
 
-      - name: Publish dist/ to orphan release branch
+      - name: Publish dist/ to orphan release branch and immutable tag
         run: |
           set -euo pipefail
           VERSION="$(jq -r .version dist/manifest.json)"
+          TAG="r-${VERSION}"
+          AUTH_URL="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           WORK="$(mktemp -d)"
           cp -a dist/. "${WORK}/"
           cd "${WORK}"
@@ -66,12 +70,19 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "chore(release): build geo-rules ${VERSION}"
-          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/release
+          git tag -f "${TAG}"
+          git push --force "${AUTH_URL}" HEAD:refs/heads/release
+          git push --force "${AUTH_URL}" "refs/tags/${TAG}"
+          # Keep only the latest 5 release tags to keep the repository clean
+          OLD_TAGS="$(git ls-remote --tags "${AUTH_URL}" 'refs/tags/r-*' | awk '{print $2}' | sed 's|refs/tags/||' | sort -r | tail -n +6 || true)"
+          for t in ${OLD_TAGS}; do
+            git push "${AUTH_URL}" ":refs/tags/${t}" || true
+          done
 
       - name: Purge jsDelivr CDN cache for release branch
         run: |
           set -euo pipefail
           sleep 2
-          (cd dist && find . -type f | sed 's|^\./||' | sort) | xargs -P 8 -I{} sh -c '
-            curl -fsS --max-time 10 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@release/$1" >/dev/null && echo "purged $1" || echo "skip $1"
-          ' _ {}
+          for p in manifest.json shadowrocket/conf/shadowrocket.conf dat/geosite.dat dat/geoip.dat; do
+            curl -fsS --max-time 10 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@release/${p}" >/dev/null && echo "purged ${p}" || echo "skip ${p}"
+          done

@@ -65,9 +65,15 @@ func renderShadowrocketDomainSet(code, version string, final FinalRuleSet) ([]by
 	return []byte(b.String()), true
 }
 
-func renderShadowrocketConf(tmpl string, baseURL, version, generatedAt string) string {
+func renderShadowrocketConf(tmpl string, baseURL, ruleBaseURL, version, generatedAt string) string {
+	base := strings.TrimRight(baseURL, "/")
+	ruleBase := strings.TrimRight(ruleBaseURL, "/")
+	if ruleBase == "" {
+		ruleBase = base
+	}
 	replacer := strings.NewReplacer(
-		"{{BASE_URL}}", strings.TrimRight(baseURL, "/"),
+		"{{BASE_URL}}", base,
+		"{{RULE_BASE_URL}}", ruleBase,
 		"{{VERSION}}", version,
 		"{{GENERATED_AT}}", generatedAt,
 	)

@@ -208,11 +208,12 @@ func buildKindIRs(kind string, specs []RuleSpec, fetch *fetcher) (map[string]*Ru
 }
 
 type runOptions struct {
-	ConfigPath string
-	OutDir     string
-	Version    string
-	SingBoxBin string
-	SkipSRS    bool
+	ConfigPath  string
+	OutDir      string
+	Version     string
+	RuleBaseURL string
+	SingBoxBin  string
+	SkipSRS     bool
 }
 
 func runBuild(opts runOptions) (*Manifest, error) {
@@ -311,7 +312,11 @@ func runBuild(opts runOptions) (*Manifest, error) {
 		if err != nil {
 			return nil, fmt.Errorf("read shadowrocket conf template %s: %w", tmplPath, err)
 		}
-		rendered := renderShadowrocketConf(string(rawTmpl), cfg.ShadowrocketBase, version, generatedAt)
+		ruleBase := strings.TrimSpace(opts.RuleBaseURL)
+		if ruleBase == "" {
+			ruleBase = cfg.ShadowrocketBase
+		}
+		rendered := renderShadowrocketConf(string(rawTmpl), cfg.ShadowrocketBase, ruleBase, version, generatedAt)
 		outName := strings.TrimLeft(filepath.ToSlash(strings.TrimSpace(confIn.Output)), "/")
 		if outName == "" {
 			outName = "shadowrocket.conf"
@@ -401,6 +406,7 @@ func main() {
 	flag.StringVar(&opts.ConfigPath, "config", "sources.yaml", "path to sources.yaml")
 	flag.StringVar(&opts.OutDir, "out", "dist", "output directory for compiled release artifacts")
 	flag.StringVar(&opts.Version, "version", "", "release version string (defaults to UTC timestamp)")
+	flag.StringVar(&opts.RuleBaseURL, "rule-base-url", "", "optional immutable base URL for Shadowrocket RULE-SET/DOMAIN-SET entries (e.g. @r-<version> tag)")
 	flag.StringVar(&opts.SingBoxBin, "sing-box", "sing-box", "path to sing-box binary for .srs compilation")
 	flag.BoolVar(&opts.SkipSRS, "skip-srs", false, "skip compiling .srs (for tests without sing-box installed)")
 	flag.Parse()
