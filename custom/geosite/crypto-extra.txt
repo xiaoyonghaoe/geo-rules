@@ -1,3 +1,31 @@
+# 个人币圈自定义补充域名（合并进 geosite:crypto）
 domain:long.xyz
 domain:aicoin.com
 domain:aicoinstorge.com
+
+# Bybit 主站 / 国际站 / 地区合规站
+domain:bybit.com
+domain:bybitglobal.com
+domain:bybit-global.com
+domain:bybit.biz
+domain:bybit.cloud
+domain:bybit.eu
+domain:bybit.nl
+domain:bybit.kz
+domain:bybit.ae
+domain:bybit-tr.com
+domain:bybit.com.tr
+
+# Bybit App / API / 备用入口 / 静态资源 CDN
+domain:bytick.com
+domain:bycsi.com
+domain:byapis.com
+domain:byapps.net
+domain:byabcde.com
+domain:byd3c3.com
+domain:bybdc6.com
+domain:bycbe.com
+domain:byffbb.com
+domain:bybit-aws.com
+full:bybit-exchange.github.io
+full:bybit.ada.support
