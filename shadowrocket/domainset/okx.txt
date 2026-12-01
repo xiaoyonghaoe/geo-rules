@@ -1,0 +1,6 @@
+# Name: geosite:okx (DOMAIN-SET)
+# Version: 2026.12.01-1035
+# Count: 3
+.okex.com
+.oklink.com
+.okx.com
