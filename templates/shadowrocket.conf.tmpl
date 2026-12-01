@@ -36,45 +36,45 @@ dns-direct-fallback-proxy = true
 
 [Rule]
 # 1. 局域网 / NetBird / 微信 / 腾讯优先直连（与服务端 geosite:lan / geoip:lan 完全同源）
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/lan.list,DIRECT
-RULE-SET,{{BASE_URL}}/shadowrocket/geoip/lan.list,DIRECT
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/wechat.list,DIRECT
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/tencent.list,DIRECT
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/lan.list?v={{VERSION}},DIRECT
+RULE-SET,{{BASE_URL}}/shadowrocket/geoip/lan.list?v={{VERSION}},DIRECT
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/wechat.list?v={{VERSION}},DIRECT
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/tencent.list?v={{VERSION}},DIRECT
 
 # 2. 广告拦截
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/advertising.list,🛑 广告拦截 [系统]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/advertising.list?v={{VERSION}},🛑 广告拦截 [系统]
 
 # 3. AI 服务 (OpenAI / ChatGPT / Claude / Gemini / Copilot)
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/openai.list,🤖 AI服务 [自选]
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/claude.list,🤖 AI服务 [自选]
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/gemini.list,🤖 AI服务 [自选]
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/copilot.list,🤖 AI服务 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/openai.list?v={{VERSION}},🤖 AI服务 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/claude.list?v={{VERSION}},🤖 AI服务 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/gemini.list?v={{VERSION}},🤖 AI服务 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/copilot.list?v={{VERSION}},🤖 AI服务 [自选]
 
 # 4. YouTube 油管专用
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/youtube.list,📺 油管专用 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/youtube.list?v={{VERSION}},📺 油管专用 [自选]
 
 # 5. 币圈专用 (Crypto 含自定义域名 + Binance + OKX)
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/crypto.list,💰 币圈专用 [自选]
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/binance.list,💰 币圈专用 [自选]
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/okx.list,💰 币圈专用 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/crypto.list?v={{VERSION}},💰 币圈专用 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/binance.list?v={{VERSION}},💰 币圈专用 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/okx.list?v={{VERSION}},💰 币圈专用 [自选]
 
 # 6. 流媒体 (Disney+ / Netflix / Emby)
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/disney.list,🎬 流媒体 [自选]
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/netflix.list,🎬 流媒体 [自选]
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/emby.list,🎞️ Emby 专用 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/disney.list?v={{VERSION}},🎬 流媒体 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/netflix.list?v={{VERSION}},🎬 流媒体 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/emby.list?v={{VERSION}},🎞️ Emby 专用 [自选]
 
 # 7. 苹果、谷歌、微软服务
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/apple.list,🍎 苹果服务 [自选]
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/google.list,🔍 谷歌服务 [自选]
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/microsoft.list,Ⓜ️ 微软服务 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/apple.list?v={{VERSION}},🍎 苹果服务 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/google.list?v={{VERSION}},🔍 谷歌服务 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/microsoft.list?v={{VERSION}},Ⓜ️ 微软服务 [自选]
 
 # 8. Telegram 电报专用（域名 + IP 段同源）
-RULE-SET,{{BASE_URL}}/shadowrocket/geosite/telegram.list,💬 电报专用 [自选]
-RULE-SET,{{BASE_URL}}/shadowrocket/geoip/telegram.list,💬 电报专用 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geosite/telegram.list?v={{VERSION}},💬 电报专用 [自选]
+RULE-SET,{{BASE_URL}}/shadowrocket/geoip/telegram.list?v={{VERSION}},💬 电报专用 [自选]
 
 # 9. 国内直连（DOMAIN-SET 省 iOS 内存；geoip/cn.list 为同源 IP-CIDR/IP-CIDR6，不再使用内置 GEOIP,CN）
-DOMAIN-SET,{{BASE_URL}}/shadowrocket/domainset/cn.txt,DIRECT
-RULE-SET,{{BASE_URL}}/shadowrocket/geoip/cn.list,DIRECT
+DOMAIN-SET,{{BASE_URL}}/shadowrocket/domainset/cn.txt?v={{VERSION}},DIRECT
+RULE-SET,{{BASE_URL}}/shadowrocket/geoip/cn.list?v={{VERSION}},DIRECT
 
 # 10. 兜底规则
 FINAL,🚀 默认代理 [自选]

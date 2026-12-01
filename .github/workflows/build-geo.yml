@@ -67,3 +67,11 @@ jobs:
           git add -A
           git commit -m "chore(release): build geo-rules ${VERSION}"
           git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/release
+
+      - name: Purge jsDelivr CDN cache for release branch
+        run: |
+          set -euo pipefail
+          sleep 2
+          (cd dist && find . -type f | sed 's|^\./||' | sort) | xargs -P 8 -I{} sh -c '
+            curl -fsS --max-time 10 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@release/$1" >/dev/null && echo "purged $1" || echo "skip $1"
+          ' _ {}
