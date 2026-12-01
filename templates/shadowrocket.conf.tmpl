@@ -72,11 +72,15 @@ RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/microsoft.list,Ⓜ️ 微软服�
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/telegram.list,💬 电报专用 [自选]
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geoip/telegram.list,💬 电报专用 [自选]
 
-# 9. 国内直连（DOMAIN-SET 省 iOS 内存；geoip/cn.list 为同源 IP-CIDR/IP-CIDR6，不再使用内置 GEOIP,CN）
+# 9. 常见海外域名优先走代理（提前拦截 2.6 万海外域名，避免触发下方 GEOIP 本地 DNS 查询与泄露）
+DOMAIN-SET,{{RULE_BASE_URL}}/shadowrocket/domainset/geolocation-!cn.txt,🚀 默认代理 [自选]
+
+# 10. 国内直连（域名 + 同源 IP 闭环防回流；请在小火箭「设置 → GeoLite2 数据库」填入本仓库 mmdb/Country.mmdb）
 DOMAIN-SET,{{RULE_BASE_URL}}/shadowrocket/domainset/cn.txt,DIRECT
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geoip/cn.list,DIRECT
+GEOIP,CN,DIRECT
 
-# 10. 兜底规则
+# 11. 兜底规则
 FINAL,🚀 默认代理 [自选]
 
 [Host]

@@ -15,13 +15,18 @@ import (
 )
 
 type Manifest struct {
-	SchemaVersion     int                     `json:"schema_version"`
-	Version           string                  `json:"version"`
-	GeneratedAt       string                  `json:"generated_at"`
-	StrictParity      bool                    `json:"strict_parity"`
-	Dat               ManifestDat             `json:"dat"`
-	Rules             ManifestRules           `json:"rules"`
-	ShadowrocketConfs []ManifestConfFile      `json:"shadowrocket_confs,omitempty"`
+	SchemaVersion     int                `json:"schema_version"`
+	Version           string             `json:"version"`
+	GeneratedAt       string             `json:"generated_at"`
+	StrictParity      bool               `json:"strict_parity"`
+	Dat               ManifestDat        `json:"dat"`
+	MMDB              *ManifestMMDB      `json:"mmdb,omitempty"`
+	Rules             ManifestRules      `json:"rules"`
+	ShadowrocketConfs []ManifestConfFile `json:"shadowrocket_confs,omitempty"`
+}
+
+type ManifestMMDB struct {
+	Country *ManifestFile `json:"country,omitempty"`
 }
 
 type ManifestDat struct {
@@ -301,6 +306,16 @@ func runBuild(opts runOptions) (*Manifest, error) {
 			return nil, err
 		}
 		manifest.Dat.GeoIP = mf
+
+		mmdbBytes, err := encodeCountryMMDB(geoipFinals)
+		if err != nil {
+			return nil, err
+		}
+		mmdbMF, err := writeAsset(opts.OutDir, "mmdb/Country.mmdb", mmdbBytes)
+		if err != nil {
+			return nil, err
+		}
+		manifest.MMDB = &ManifestMMDB{Country: mmdbMF}
 	}
 
 	for _, confIn := range cfg.ShadowrocketConfs {

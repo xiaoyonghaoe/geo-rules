@@ -13,6 +13,8 @@ release/
 ├── dat/
 │   ├── geosite.dat                 # Xray 域名规则库
 │   └── geoip.dat                   # Xray IP 规则库
+├── mmdb/
+│   └── Country.mmdb                # Shadowrocket / Clash 同源 GeoLite2-Country 数据库
 ├── srs/
 │   ├── geosite/<code>.srs          # sing-box 域名规则集
 │   └── geoip/<code>.srs            # sing-box IP 规则集

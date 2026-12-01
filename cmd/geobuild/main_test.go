@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/oschwald/maxminddb-golang/v2"
 )
 
 func TestParserStrictParityAndPruning(t *testing.T) {
@@ -128,6 +130,30 @@ shadowrocket_confs:
 	}
 	if manifest.Dat.Geosite == nil || manifest.Dat.GeoIP == nil {
 		t.Fatalf("missing dat entries: %+v", manifest.Dat)
+	}
+	if manifest.MMDB == nil || manifest.MMDB.Country == nil || manifest.MMDB.Country.Size == 0 {
+		t.Fatalf("missing Country.mmdb entry: %+v", manifest.MMDB)
+	}
+	mmdbBytes, err := os.ReadFile(filepath.Join(outDir, "mmdb/Country.mmdb"))
+	if err != nil || !strings.Contains(string(mmdbBytes), "\xab\xcd\xefMaxMind.com") {
+		t.Fatalf("invalid Country.mmdb: len=%d err=%v", len(mmdbBytes), err)
+	}
+	db, err := maxminddb.OpenBytes(mmdbBytes)
+	if err != nil {
+		t.Fatalf("open Country.mmdb: %v", err)
+	}
+	defer db.Close()
+	var rec struct {
+		Country struct {
+			ISOCode string `maxminddb:"iso_code"`
+		} `maxminddb:"country"`
+	}
+	if err := db.Lookup(netip.MustParseAddr("1.0.0.1")).Decode(&rec); err != nil || rec.Country.ISOCode != "CN" {
+		t.Fatalf("expected 1.0.0.1 -> CN, got %q err=%v", rec.Country.ISOCode, err)
+	}
+	rec.Country.ISOCode = ""
+	if err := db.Lookup(netip.MustParseAddr("8.8.8.8")).Decode(&rec); err != nil || rec.Country.ISOCode != "" {
+		t.Fatalf("expected 8.8.8.8 -> empty, got %q err=%v", rec.Country.ISOCode, err)
 	}
 	// Verify cn excluded openai.com and emitted domainset.
 	cnList, err := os.ReadFile(filepath.Join(outDir, "shadowrocket/geosite/cn.list"))

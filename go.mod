@@ -1,5 +1,14 @@
 module github.com/xiaoyonghaoe/geo-rules
 
-go 1.22
+go 1.24.0
 
-require gopkg.in/yaml.v3 v3.0.1
+require (
+	github.com/maxmind/mmdbwriter v1.2.0
+	github.com/oschwald/maxminddb-golang/v2 v2.1.1
+	gopkg.in/yaml.v3 v3.0.1
+)
+
+require (
+	go4.org/netipx v0.0.0-20231129151722-fdeea329fbba // indirect
+	golang.org/x/sys v0.38.0 // indirect
+)
