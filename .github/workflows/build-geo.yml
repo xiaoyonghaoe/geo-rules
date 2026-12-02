@@ -101,8 +101,8 @@ jobs:
           git tag -f "${TAG}"
           git push --force "${AUTH_URL}" HEAD:refs/heads/release
           git push --force "${AUTH_URL}" "refs/tags/${TAG}"
-          # Keep only the latest 10 release tags to keep the repository clean
-          OLD_TAGS="$(git ls-remote --tags "${AUTH_URL}" 'refs/tags/r-*' | awk '{print $2}' | sed 's|refs/tags/||' | sort -r | tail -n +11 || true)"
+          # Keep only the latest 90 release tags (~3 months of daily builds)
+          OLD_TAGS="$(git ls-remote --tags "${AUTH_URL}" 'refs/tags/r-*' | awk '{print $2}' | sed 's|refs/tags/||' | sort -r | tail -n +91 || true)"
           for t in ${OLD_TAGS}; do
             git push "${AUTH_URL}" ":refs/tags/${t}" || true
           done
