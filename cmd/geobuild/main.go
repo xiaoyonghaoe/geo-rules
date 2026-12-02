@@ -17,6 +17,7 @@ import (
 type Manifest struct {
 	SchemaVersion     int                `json:"schema_version"`
 	Version           string             `json:"version"`
+	Ref               string             `json:"ref,omitempty"`
 	GeneratedAt       string             `json:"generated_at"`
 	StrictParity      bool               `json:"strict_parity"`
 	Dat               ManifestDat        `json:"dat"`
@@ -216,6 +217,7 @@ type runOptions struct {
 	ConfigPath  string
 	OutDir      string
 	Version     string
+	Ref         string
 	RuleBaseURL string
 	SingBoxBin  string
 	SkipSRS     bool
@@ -251,6 +253,7 @@ func runBuild(opts runOptions) (*Manifest, error) {
 	manifest := &Manifest{
 		SchemaVersion: 1,
 		Version:       version,
+		Ref:           strings.TrimSpace(opts.Ref),
 		GeneratedAt:   generatedAt,
 		StrictParity:  cfg.StrictParity,
 		Rules: ManifestRules{
@@ -421,6 +424,7 @@ func main() {
 	flag.StringVar(&opts.ConfigPath, "config", "sources.yaml", "path to sources.yaml")
 	flag.StringVar(&opts.OutDir, "out", "dist", "output directory for compiled release artifacts")
 	flag.StringVar(&opts.Version, "version", "", "release version string (defaults to UTC timestamp)")
+	flag.StringVar(&opts.Ref, "ref", "", "optional immutable Git ref/tag for asset downloads (e.g. r-<version>)")
 	flag.StringVar(&opts.RuleBaseURL, "rule-base-url", "", "optional immutable base URL for Shadowrocket RULE-SET/DOMAIN-SET entries (e.g. @r-<version> tag)")
 	flag.StringVar(&opts.SingBoxBin, "sing-box", "sing-box", "path to sing-box binary for .srs compilation")
 	flag.BoolVar(&opts.SkipSRS, "skip-srs", false, "skip compiling .srs (for tests without sing-box installed)")

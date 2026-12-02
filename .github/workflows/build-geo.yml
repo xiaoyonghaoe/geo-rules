@@ -52,6 +52,7 @@ jobs:
             -config sources.yaml \
             -out dist \
             -version "${VERSION}" \
+            -ref "${TAG}" \
             -rule-base-url "https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@${TAG}" \
             -sing-box /usr/local/bin/sing-box
           ls -la dist dist/dat dist/mmdb dist/srs/geosite dist/srs/geoip dist/shadowrocket/geosite dist/shadowrocket/geoip
@@ -73,8 +74,8 @@ jobs:
           git tag -f "${TAG}"
           git push --force "${AUTH_URL}" HEAD:refs/heads/release
           git push --force "${AUTH_URL}" "refs/tags/${TAG}"
-          # Keep only the latest 5 release tags to keep the repository clean
-          OLD_TAGS="$(git ls-remote --tags "${AUTH_URL}" 'refs/tags/r-*' | awk '{print $2}' | sed 's|refs/tags/||' | sort -r | tail -n +6 || true)"
+          # Keep only the latest 10 release tags to keep the repository clean
+          OLD_TAGS="$(git ls-remote --tags "${AUTH_URL}" 'refs/tags/r-*' | awk '{print $2}' | sed 's|refs/tags/||' | sort -r | tail -n +11 || true)"
           for t in ${OLD_TAGS}; do
             git push "${AUTH_URL}" ":refs/tags/${t}" || true
           done
