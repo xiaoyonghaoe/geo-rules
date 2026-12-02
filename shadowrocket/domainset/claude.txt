@@ -1,0 +1,6 @@
+# Name: geosite:claude (DOMAIN-SET)
+# Version: 2026.12.02-0650
+# Count: 3
+cdn.usefathom.com
+.anthropic.com
+.claude.ai
