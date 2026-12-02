@@ -196,6 +196,58 @@ shadowrocket_confs:
 	if len(parsed.Rules.Geosite) != 2 || len(parsed.Rules.GeoIP) != 1 || len(parsed.ShadowrocketConfs) != 1 {
 		t.Fatalf("manifest counts mismatch: %+v", parsed)
 	}
+	if parsed.ContentSHA256 == "" {
+		t.Fatalf("expected non-empty content_sha256")
+	}
+
+	// Rebuilding with a different version/ref/rule-base-url must yield the exact same content_sha256.
+	outDir2 := filepath.Join(dir, "dist2")
+	mf2, err := runBuild(runOptions{
+		ConfigPath:  filepath.Join(dir, "sources.yaml"),
+		OutDir:      outDir2,
+		Version:     "2026.12.02-9999",
+		Ref:         "r-2026.12.02-9999",
+		RuleBaseURL: "https://cdn.jsdelivr.net/gh/xiaoyonghaoe/geo-rules@r-2026.12.02-9999",
+		SkipSRS:     true,
+	})
+	if err != nil {
+		t.Fatalf("runBuild 2 failed: %v", err)
+	}
+	if mf2.ContentSHA256 != parsed.ContentSHA256 {
+		t.Fatalf("content_sha256 must ignore version/ref/timestamp: got %s want %s", mf2.ContentSHA256, parsed.ContentSHA256)
+	}
+
+	// Changing an upstream rule file must change content_sha256.
+	mustWrite("custom/cn.txt", "domain:baidu.com\ndomain:qq.com\ndomain:openai.com\ndomain:r.bing.com\nregexp:^ignore.*$\n")
+	outDir3 := filepath.Join(dir, "dist3")
+	mf3, err := runBuild(runOptions{
+		ConfigPath: filepath.Join(dir, "sources.yaml"),
+		OutDir:     outDir3,
+		Version:    "2026.12.02-9999",
+		SkipSRS:    true,
+	})
+	if err != nil {
+		t.Fatalf("runBuild 3 failed: %v", err)
+	}
+	if mf3.ContentSHA256 == parsed.ContentSHA256 {
+		t.Fatalf("expected content_sha256 to change when upstream rule changes")
+	}
+
+	// Changing the Shadowrocket template must also change content_sha256.
+	mustWrite("templates/sr.conf.tmpl", "# {{VERSION}} updated\nDOMAIN-SET,{{BASE_URL}}/shadowrocket/domainset/cn.txt,DIRECT\nRULE-SET,{{BASE_URL}}/shadowrocket/geoip/cn.list,DIRECT\n")
+	outDir4 := filepath.Join(dir, "dist4")
+	mf4, err := runBuild(runOptions{
+		ConfigPath: filepath.Join(dir, "sources.yaml"),
+		OutDir:     outDir4,
+		Version:    "2026.12.02-9999",
+		SkipSRS:    true,
+	})
+	if err != nil {
+		t.Fatalf("runBuild 4 failed: %v", err)
+	}
+	if mf4.ContentSHA256 == mf3.ContentSHA256 {
+		t.Fatalf("expected content_sha256 to change when template changes")
+	}
 }
 
 func TestRepoSourcesYAMLValid(t *testing.T) {

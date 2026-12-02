@@ -18,6 +18,7 @@ type Manifest struct {
 	SchemaVersion     int                `json:"schema_version"`
 	Version           string             `json:"version"`
 	Ref               string             `json:"ref,omitempty"`
+	ContentSHA256     string             `json:"content_sha256,omitempty"`
 	GeneratedAt       string             `json:"generated_at"`
 	StrictParity      bool               `json:"strict_parity"`
 	Dat               ManifestDat        `json:"dat"`
@@ -262,6 +263,9 @@ func runBuild(opts runOptions) (*Manifest, error) {
 		},
 	}
 
+	contentHasher := sha256.New()
+	fmt.Fprintf(contentHasher, "schema=%d\nstrict=%v\nbase=%s\n", manifest.SchemaVersion, manifest.StrictParity, strings.TrimRight(cfg.ShadowrocketBase, "/"))
+
 	var geositeFinals []namedFinalRule
 	for _, spec := range cfg.Geosite {
 		strict := cfg.StrictParity
@@ -276,6 +280,7 @@ func runBuild(opts runOptions) (*Manifest, error) {
 			return nil, err
 		}
 		manifest.Rules.Geosite = append(manifest.Rules.Geosite, entry)
+		hashRuleContent(contentHasher, "geosite", spec, final, entry)
 	}
 
 	var geoipFinals []namedFinalRule
@@ -292,6 +297,7 @@ func runBuild(opts runOptions) (*Manifest, error) {
 			return nil, err
 		}
 		manifest.Rules.GeoIP = append(manifest.Rules.GeoIP, entry)
+		hashRuleContent(contentHasher, "geoip", spec, final, entry)
 	}
 
 	if len(geositeFinals) > 0 {
@@ -301,6 +307,7 @@ func runBuild(opts runOptions) (*Manifest, error) {
 			return nil, err
 		}
 		manifest.Dat.Geosite = mf
+		fmt.Fprintf(contentHasher, "dat:geosite=%s\n", mf.SHA256)
 	}
 	if len(geoipFinals) > 0 {
 		datBytes := encodeGeoIPDat(geoipFinals)
@@ -309,6 +316,7 @@ func runBuild(opts runOptions) (*Manifest, error) {
 			return nil, err
 		}
 		manifest.Dat.GeoIP = mf
+		fmt.Fprintf(contentHasher, "dat:geoip=%s\n", mf.SHA256)
 
 		mmdbBytes, err := encodeCountryMMDB(geoipFinals)
 		if err != nil {
@@ -354,7 +362,10 @@ func runBuild(opts runOptions) (*Manifest, error) {
 			SHA256: mf.SHA256,
 			Size:   mf.Size,
 		})
+		fmt.Fprintf(contentHasher, "conf:%s:%s=%s\n", name, relPath, sha256Hex(rawTmpl))
 	}
+
+	manifest.ContentSHA256 = hex.EncodeToString(contentHasher.Sum(nil))
 
 	manifestJSON, err := json.MarshalIndent(manifest, "", "  ")
 	if err != nil {
@@ -365,6 +376,22 @@ func runBuild(opts runOptions) (*Manifest, error) {
 		return nil, err
 	}
 	return manifest, nil
+}
+
+func hashRuleContent(w io.Writer, kind string, spec RuleSpec, final FinalRuleSet, entry ManifestRuleEntry) {
+	srsHash := ""
+	if entry.SRS != nil {
+		srsHash = entry.SRS.SHA256
+	}
+	listHash := sha256Hex(renderShadowrocketList(kind, spec.Code, "", final))
+	dsHash := ""
+	if kind == "geosite" {
+		if ds, ok := renderShadowrocketDomainSet(spec.Code, "", final); ok {
+			dsHash = sha256Hex(ds)
+		}
+	}
+	fmt.Fprintf(w, "rule:%s:%s|label=%s|group=%s|srs=%s|list=%s|ds=%s\n",
+		kind, spec.Code, spec.Label, spec.Group, srsHash, listHash, dsHash)
 }
 
 func emitRuleArtifacts(kind string, spec RuleSpec, final FinalRuleSet, version string, opts runOptions) (ManifestRuleEntry, error) {

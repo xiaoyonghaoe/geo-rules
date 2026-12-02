@@ -14,6 +14,12 @@ on:
       - "cmd/**"
       - ".github/workflows/build-geo.yml"
   workflow_dispatch:
+    inputs:
+      force_publish:
+        description: "Force publish even if upstream rules and templates have not changed"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -57,7 +63,28 @@ jobs:
             -sing-box /usr/local/bin/sing-box
           ls -la dist dist/dat dist/mmdb dist/srs/geosite dist/srs/geoip dist/shadowrocket/geosite dist/shadowrocket/geoip
 
+      - name: Check whether compiled content changed
+        id: diff
+        run: |
+          set -euo pipefail
+          NEW_HASH="$(jq -r '.content_sha256 // empty' dist/manifest.json)"
+          OLD_HASH=""
+          if git fetch --depth=1 origin release 2>/dev/null; then
+            OLD_HASH="$(git show FETCH_HEAD:manifest.json 2>/dev/null | jq -r '.content_sha256 // empty' || true)"
+          fi
+          FORCE="${{ inputs.force_publish || 'false' }}"
+          echo "old_content_sha256=${OLD_HASH}"
+          echo "new_content_sha256=${NEW_HASH}"
+          echo "force_publish=${FORCE}"
+          if [ "${FORCE}" != "true" ] && [ -n "${OLD_HASH}" ] && [ "${OLD_HASH}" = "${NEW_HASH}" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No upstream or template changes detected; skipping release publish."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish dist/ to orphan release branch and immutable tag
+        if: steps.diff.outputs.changed == 'true'
         run: |
           set -euo pipefail
           VERSION="$(jq -r .version dist/manifest.json)"
@@ -81,6 +108,7 @@ jobs:
           done
 
       - name: Purge jsDelivr CDN cache for release branch
+        if: steps.diff.outputs.changed == 'true'
         run: |
           set -euo pipefail
           sleep 2
