@@ -1,0 +1,5 @@
+# Name: geosite:apns (DOMAIN-SET)
+# Version: 2026.12.08-0637
+# Count: 2
+.push-apple.com.akadns.net
+.push.apple.com

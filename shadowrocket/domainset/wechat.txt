@@ -1,0 +1,19 @@
+# Name: geosite:wechat (DOMAIN-SET)
+# Version: 2026.12.08-0637
+# Count: 16
+.qlogo.cn
+.qpic.cn
+.servicewechat.com
+.tenpay.com
+.wechat.com
+.wechatpay.cn
+.weixin.com
+.weixin.qq.com
+.weixinbridge.com
+.weixinsxy.com
+.wx.qq.com
+.wxaurl.cn
+.wxcloudrun.com
+.wxgateway.com
+.wxlivecdn.com
+.wxmpurl.cn
