@@ -44,14 +44,11 @@ RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geoip/lan.list,DIRECT
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/wechat.list,DIRECT
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/tencent.list,DIRECT
 
-# 2. 广告拦截
+# 2. 广告拦截（v2fly category-ads-all，精简高质）
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/advertising.list,🛑 广告拦截 [系统]
 
-# 3. AI 服务 (OpenAI / ChatGPT / Claude / Gemini / Copilot)
-RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/openai.list,🤖 AI服务 [自选]
-RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/claude.list,🤖 AI服务 [自选]
-RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/gemini.list,🤖 AI服务 [自选]
-RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/copilot.list,🤖 AI服务 [自选]
+# 3. AI 服务 (v2fly category-ai-!cn：含 OpenAI / Claude / Gemini / Copilot / xAI / Perplexity 等)
+RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/ai.list,🤖 AI服务 [自选]
 
 # 4. YouTube 油管专用
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/youtube.list,📺 油管专用 [自选]

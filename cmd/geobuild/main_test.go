@@ -250,6 +250,57 @@ shadowrocket_confs:
 	}
 }
 
+func TestDLCDatDecodeAndAttrFilter(t *testing.T) {
+	// Build a synthetic dlc.dat with attributes and all 4 domain types.
+	encodeAttr := func(key string) []byte {
+		var b []byte
+		b = appendStringField(b, 1, key)
+		b = appendVarintField(b, 2, 1)
+		return b
+	}
+	encodeDomWithAttrs := func(typ uint64, val string, attrs ...string) []byte {
+		b := encodeXrayDomain(typ, val)
+		for _, a := range attrs {
+			b = appendBytesField(b, 3, encodeAttr(a))
+		}
+		return b
+	}
+	var site []byte
+	site = appendStringField(site, 1, "APPLE")
+	site = appendBytesField(site, 2, encodeDomWithAttrs(xrayDomainRootDomain, "apple.com", "cn"))
+	site = appendBytesField(site, 2, encodeDomWithAttrs(xrayDomainFull, "tv.apple.com", "!cn"))
+	site = appendBytesField(site, 2, encodeDomWithAttrs(xrayDomainPlain, "apple-kw"))
+	site = appendBytesField(site, 2, encodeDomWithAttrs(xrayDomainRegex, "^apple-[0-9]+\\.com$"))
+	var list []byte
+	list = appendBytesField(list, 1, site)
+
+	sites, err := decodeDLCDat(list)
+	if err != nil {
+		t.Fatalf("decodeDLCDat failed: %v", err)
+	}
+	irAll := newRuleSetIR()
+	if err := applyDLCDatTag(sites, "apple", "", irAll); err != nil {
+		t.Fatalf("applyDLCDatTag failed: %v", err)
+	}
+	finalAll := irAll.Finalize("geosite", true)
+	if len(finalAll.Suffix) != 1 || finalAll.Suffix[0] != "apple.com" || len(finalAll.Keyword) != 1 || finalAll.DroppedRegex != 1 {
+		t.Fatalf("unexpected finalAll: %+v", finalAll)
+	}
+
+	irCN := newRuleSetIR()
+	if err := applyDLCDatTag(sites, "apple", "cn", irCN); err != nil {
+		t.Fatalf("applyDLCDatTag cn failed: %v", err)
+	}
+	finalCN := irCN.Finalize("geosite", true)
+	if len(finalCN.Suffix) != 1 || finalCN.Suffix[0] != "apple.com" || len(finalCN.Full) != 0 {
+		t.Fatalf("unexpected finalCN: %+v", finalCN)
+	}
+
+	if err := applyDLCDatTag(sites, "nonexistent", "", newRuleSetIR()); err == nil {
+		t.Fatalf("expected error for missing dlc tag")
+	}
+}
+
 func TestRepoSourcesYAMLValid(t *testing.T) {
 	cfgPath := filepath.Join("..", "..", "sources.yaml")
 	cfg, err := loadBuildConfig(cfgPath)

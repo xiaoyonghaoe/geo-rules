@@ -11,10 +11,13 @@ import (
 
 var validRuleCodeRe = regexp.MustCompile(`^[a-z0-9][a-z0-9._!-]*$`)
 
+const defaultDLCDatURL = "https://github.com/v2fly/domain-list-community/releases/latest/download/dlc.dat"
+
 type BuildConfig struct {
 	Repo              string               `yaml:"repo"`
 	Branch            string               `yaml:"branch"`
 	ShadowrocketBase  string               `yaml:"shadowrocket_base_url"`
+	DLCDatURL         string               `yaml:"dlc_dat_url"`
 	StrictParity      bool                 `yaml:"strict_parity"`
 	Geosite           []RuleSpec           `yaml:"geosite"`
 	GeoIP             []RuleSpec           `yaml:"geoip"`
@@ -35,8 +38,9 @@ type RuleSpec struct {
 type SourceSpec struct {
 	URL    string `yaml:"url"`
 	File   string `yaml:"file"`
-	Format string `yaml:"format"` // auto, surge-list, domain-list, domainset, cidr
-	Attr   string `yaml:"attr"`   // optional @attr filter for domain-list (e.g. "cn", "!cn")
+	Format string `yaml:"format"` // auto, surge-list, domain-list, domainset, cidr, dlc-dat
+	Tag    string `yaml:"tag"`    // category tag inside dlc.dat when format is dlc-dat (e.g. "openai", "category-ads-all")
+	Attr   string `yaml:"attr"`   // optional @attr filter for domain-list / dlc-dat (e.g. "cn", "!cn")
 }
 
 type ShadowrocketConfIn struct {
@@ -65,6 +69,10 @@ func loadBuildConfig(path string) (*BuildConfig, error) {
 	cfg.ShadowrocketBase = strings.TrimRight(strings.TrimSpace(cfg.ShadowrocketBase), "/")
 	if cfg.ShadowrocketBase == "" && cfg.Repo != "" {
 		cfg.ShadowrocketBase = fmt.Sprintf("https://cdn.jsdelivr.net/gh/%s@%s", cfg.Repo, cfg.Branch)
+	}
+	cfg.DLCDatURL = strings.TrimSpace(cfg.DLCDatURL)
+	if cfg.DLCDatURL == "" {
+		cfg.DLCDatURL = defaultDLCDatURL
 	}
 	if err := validateRuleSpecs("geosite", cfg.Geosite); err != nil {
 		return nil, err

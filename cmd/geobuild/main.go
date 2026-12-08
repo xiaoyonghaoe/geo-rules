@@ -96,17 +96,43 @@ func writeAsset(outDir, relPath string, data []byte) (*ManifestFile, error) {
 }
 
 type fetcher struct {
-	client *http.Client
-	cache  map[string][]byte
-	base   string
+	client   *http.Client
+	cache    map[string][]byte
+	dlcCache map[string]map[string][]dlcDomain
+	base     string
 }
 
 func newFetcher(baseDir string) *fetcher {
 	return &fetcher{
-		client: &http.Client{Timeout: 60 * time.Second},
-		cache:  make(map[string][]byte),
-		base:   baseDir,
+		client:   &http.Client{Timeout: 60 * time.Second},
+		cache:    make(map[string][]byte),
+		dlcCache: make(map[string]map[string][]dlcDomain),
+		base:     baseDir,
 	}
+}
+
+func (f *fetcher) loadDLCDat(src SourceSpec, defaultURL string) (map[string][]dlcDomain, error) {
+	key := strings.TrimSpace(src.File)
+	if key == "" {
+		key = strings.TrimSpace(src.URL)
+		if key == "" {
+			key = defaultURL
+			src.URL = defaultURL
+		}
+	}
+	if cached, ok := f.dlcCache[key]; ok {
+		return cached, nil
+	}
+	raw, err := f.load(src)
+	if err != nil {
+		return nil, err
+	}
+	sites, err := decodeDLCDat(raw)
+	if err != nil {
+		return nil, err
+	}
+	f.dlcCache[key] = sites
+	return sites, nil
 }
 
 func (f *fetcher) load(src SourceSpec) ([]byte, error) {
@@ -155,13 +181,23 @@ func (f *fetcher) load(src SourceSpec) ([]byte, error) {
 	return nil, lastErr
 }
 
-func buildKindIRs(kind string, specs []RuleSpec, fetch *fetcher) (map[string]*RuleSetIR, error) {
+func buildKindIRs(kind string, specs []RuleSpec, defaultDLCURL string, fetch *fetcher) (map[string]*RuleSetIR, error) {
 	rawIR := make(map[string]*RuleSetIR, len(specs))
 	specByCode := make(map[string]RuleSpec, len(specs))
 	for _, spec := range specs {
 		specByCode[spec.Code] = spec
 		ir := newRuleSetIR()
 		for _, src := range spec.Sources {
+			if kind == "geosite" && (strings.EqualFold(strings.TrimSpace(src.Format), "dlc-dat") || strings.TrimSpace(src.Tag) != "") {
+				sites, err := fetch.loadDLCDat(src, defaultDLCURL)
+				if err != nil {
+					return nil, fmt.Errorf("%s:%s load dlc.dat (%s%s): %w", kind, spec.Code, src.URL, src.File, err)
+				}
+				if err := applyDLCDatTag(sites, src.Tag, src.Attr, ir); err != nil {
+					return nil, fmt.Errorf("%s:%s apply dlc tag %q: %w", kind, spec.Code, src.Tag, err)
+				}
+				continue
+			}
 			data, err := fetch.load(src)
 			if err != nil {
 				return nil, fmt.Errorf("%s:%s load source (%s%s): %w", kind, spec.Code, src.URL, src.File, err)
@@ -242,11 +278,11 @@ func runBuild(opts runOptions) (*Manifest, error) {
 	}
 	fetch := newFetcher(baseDir)
 
-	geositeIRs, err := buildKindIRs("geosite", cfg.Geosite, fetch)
+	geositeIRs, err := buildKindIRs("geosite", cfg.Geosite, cfg.DLCDatURL, fetch)
 	if err != nil {
 		return nil, err
 	}
-	geoipIRs, err := buildKindIRs("geoip", cfg.GeoIP, fetch)
+	geoipIRs, err := buildKindIRs("geoip", cfg.GeoIP, cfg.DLCDatURL, fetch)
 	if err != nil {
 		return nil, err
 	}

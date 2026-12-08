@@ -1,0 +1,22 @@
+# 微信核心域名（v2fly/domain-list-community 将微信归入 tencent，此处保留独立 wechat 规则以兼容三端引用）
+domain:wechat.com
+domain:wechatpay.cn
+domain:weixin.com
+domain:weixinbridge.com
+domain:weixinsxy.com
+domain:servicewechat.com
+domain:wxaurl.cn
+domain:wxcloudrun.com
+domain:wxgateway.com
+domain:wxlivecdn.com
+domain:wxmpurl.cn
+domain:tenpay.com
+domain:qlogo.cn
+domain:qpic.cn
+domain:wx.qq.com
+domain:weixin.qq.com
+domain:res.wx.qq.com
+domain:short.weixin.qq.com
+domain:szextshort.weixin.qq.com
+domain:szminorshort.weixin.qq.com
+domain:szshort.weixin.qq.com

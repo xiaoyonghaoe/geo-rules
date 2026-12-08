@@ -4,13 +4,14 @@
 repo: xiaoyonghaoe/geo-rules
 branch: release
 shadowrocket_base_url: https://cdn.jsdelivr.net/gh/xiaoyonghaoe/geo-rules@release
+dlc_dat_url: https://github.com/v2fly/domain-list-community/releases/latest/download/dlc.dat
 
 # 严格三端一致：统一剔除 Shadowrocket RULE-SET 不支持的 regexp 正则规则，
 # 并执行父子域名剪枝 + IPv4/IPv6 CIDR 合并，确保 sing-box(.srs) / Xray(.dat) / Shadowrocket(.list) 100% 等价。
 strict_parity: true
 
 geosite:
-  # ── 直连 / 局域网 / 国内常用 ──
+  # ── 直连 / 局域网 / 国内常用（全部基于 v2fly/domain-list-community + custom） ──
   - code: netbird
     label: NetBird 虚拟局域网域名
     group: 直连
@@ -21,64 +22,69 @@ geosite:
     label: 局域网与本地保留域名
     group: 直连
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.list
-        format: surge-list
+      - format: dlc-dat
+        tag: private
     include: [netbird]
 
   - code: wechat
     label: 微信服务
     group: 直连
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/WeChat/WeChat.list
-        format: surge-list
+      - file: custom/geosite/wechat.txt
 
   - code: tencent
     label: 腾讯服务
     group: 直连
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Tencent/Tencent.list
-        format: surge-list
+      - format: dlc-dat
+        tag: tencent
+    include: [wechat]
 
-  # ── 广告拦截（AdvertisingLite 兼顾拦截率与 iOS 内存占用） ──
+  # ── 广告拦截（v2fly category-ads-all，纯域名零 keyword，支持 DOMAIN-SET 极低内存） ──
   - code: advertising
     label: 广告拦截
     group: 拦截
+    domainset: true
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AdvertisingLite/AdvertisingLite.list
-        format: surge-list
+      - format: dlc-dat
+        tag: category-ads-all
 
-  # ── AI 服务 ──
+  # ── AI 服务（v2fly 官方社区维护，涵盖 OpenAI/Anthropic/Gemini/Copilot/xAI/Perplexity 等） ──
   - code: openai
     label: OpenAI / ChatGPT
     group: AI 服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list
-        format: surge-list
+      - format: dlc-dat
+        tag: openai
 
   - code: claude
     label: Claude / Anthropic
     group: AI 服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.list
-        format: surge-list
+      - format: dlc-dat
+        tag: anthropic
 
   - code: gemini
     label: Google Gemini
     group: AI 服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.list
-        format: surge-list
+      - format: dlc-dat
+        tag: google-gemini
 
   - code: copilot
-    label: GitHub Copilot / Bing AI
+    label: GitHub Copilot
     group: AI 服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Copilot/Copilot.list
-        format: surge-list
+      - format: dlc-dat
+        tag: github-copilot
 
   - code: ai
-    label: AI 服务合集（OpenAI/Claude/Gemini/Copilot）
+    label: AI 服务合集（category-ai-!cn + OpenAI/Claude/Gemini/Copilot）
     group: AI 服务
+    domainset: true
+    sources:
+      - format: dlc-dat
+        tag: category-ai-!cn
     include: [openai, claude, gemini, copilot]
 
   # ── 视频 / 流媒体 ──
@@ -86,102 +92,106 @@ geosite:
     label: YouTube
     group: 流媒体
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.list
-        format: surge-list
+      - format: dlc-dat
+        tag: youtube
 
   - code: disney
     label: Disney+
     group: 流媒体
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Disney/Disney.list
-        format: surge-list
+      - format: dlc-dat
+        tag: disney
 
   - code: netflix
     label: Netflix
     group: 流媒体
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix.list
-        format: surge-list
+      - format: dlc-dat
+        tag: netflix
 
   - code: emby
-    label: Emby 影视服（含自定义补充）
+    label: Emby 影视服（v2fly category-emby + Repcz + 自定义补充）
     group: 流媒体
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Emby/Emby.list
-        format: surge-list
+      - format: dlc-dat
+        tag: category-emby
       - url: https://raw.githubusercontent.com/Repcz/Tool/X/Shadowrocket/Rules/Emby.list
         format: surge-list
       - file: custom/geosite/emby-extra.txt
 
   # ── 币圈 ──
   - code: crypto
-    label: 币圈综合（含自定义补充）
+    label: 币圈综合（v2fly category-cryptocurrency + Bybit + 自定义补充）
     group: 币圈
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Crypto/Crypto.list
-        format: surge-list
+      - format: dlc-dat
+        tag: category-cryptocurrency
+      - format: dlc-dat
+        tag: bybit
       - file: custom/geosite/crypto-extra.txt
 
   - code: binance
     label: Binance 币安
     group: 币圈
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Binance/Binance.list
-        format: surge-list
+      - format: dlc-dat
+        tag: binance
 
   - code: okx
     label: OKX 欧易
     group: 币圈
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OKX/OKX.list
-        format: surge-list
+      - format: dlc-dat
+        tag: okx
 
   # ── 国际大厂与通讯 ──
   - code: apple
     label: Apple 苹果服务
     group: 国际服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.list
-        format: surge-list
+      - format: dlc-dat
+        tag: apple
 
   - code: google
     label: Google 谷歌服务
     group: 国际服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.list
-        format: surge-list
+      - format: dlc-dat
+        tag: google
 
   - code: microsoft
     label: Microsoft 微软服务
     group: 国际服务
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.list
-        format: surge-list
+      - format: dlc-dat
+        tag: microsoft
 
   - code: telegram
     label: Telegram 电报域名
     group: 通讯
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.list
-        format: surge-list
+      - format: dlc-dat
+        tag: telegram
 
   # ── 国内总表 & 国外总表（自动剔除冲突的代理组域名，避免小火箭走代理却撞上服务端拒绝） ──
   - code: cn
-    label: 中国大陆直连域名
+    label: 中国大陆直连域名（v2fly cn + Loyalsoldier direct-list）
     group: 直连
     domainset: true
     sources:
+      - format: dlc-dat
+        tag: cn
       - url: https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
         format: domainset
     exclude: [ai, youtube, disney, netflix, emby, crypto, binance, okx, google, microsoft, apple, telegram]
 
   - code: geolocation-!cn
-    label: 非中国大陆代理域名
+    label: 非中国大陆代理域名（v2fly geolocation-!cn）
     group: 代理
     domainset: true
     sources:
-      - url: https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/proxy.txt
-        format: domainset
+      - format: dlc-dat
+        tag: geolocation-!cn
     exclude: [cn, lan, wechat, tencent]
 
 geoip:
@@ -193,19 +203,18 @@ geoip:
       - file: custom/geoip/netbird.txt
 
   - code: lan
-    label: 局域网 IP（含 Lan.list 与 NetBird）
+    label: 局域网 IP（含私有保留段与 NetBird）
     group: 直连
-    sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.list
-        format: surge-list
     include: [private]
 
   - code: telegram
-    label: Telegram 电报 IP 段
+    label: Telegram 电报 IP 段（官方 CIDR + Loyalsoldier + 自定义补充）
     group: 通讯
     sources:
-      - url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.list
-        format: surge-list
+      - url: https://core.telegram.org/resources/cidr.txt
+        format: cidr
+      - url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/telegram.txt
+        format: cidr
       - file: custom/geoip/telegram-extra.txt
 
   - code: cn
