@@ -1,0 +1,3 @@
+# Apple APNs 推送专属域名（精准匹配，不误伤 App Store / iCloud / 其他 Akamai CDN）
+domain:push.apple.com
+domain:push-apple.com.akadns.net

@@ -22,11 +22,13 @@ dns-direct-fallback-proxy = true
 [Proxy Group]
 # 1. 基础节点池（家宽按测速自动连接，配合一个连不上的兜底家宽节点即可在无可用家宽时自动断连）
 🏠 家宽节点 [自动] = url-test, policy-regex-filter=(?i)(家宽|home), url=https://cp.cloudflare.com/generate_204, interval=7200, tolerance=50
+🔄 推送容灾 [自动] = fallback, policy-regex-filter=.*, url=https://cp.cloudflare.com/generate_204, interval=300, timeout=5
 ⚡ 普通节点 [自选] = select, policy-regex-filter=(?i)^(?!.*(家宽|home)).*$
 🚀 默认代理 [自选] = select, PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选], DIRECT
 
 # 2. 业务分流组（AI仅家宽、REJECT和DIRECT，其余可跟随默认代理、PROXY、家宽、普通节点或DIRECT）
 🤖 AI服务 [自选] = select, 🏠 家宽节点 [自动], REJECT, DIRECT
+🔔 苹果推送 [自选] = select, 🔄 推送容灾 [自动], DIRECT, 🚀 默认代理 [自选], PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选]
 📺 油管专用 [自选] = select, 🚀 默认代理 [自选], PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选], DIRECT
 🎬 流媒体 [自选] = select, 🚀 默认代理 [自选], PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选], DIRECT
 🎞️ Emby 专用 [自选] = select, 🚀 默认代理 [自选], PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选], DIRECT
@@ -63,7 +65,11 @@ RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/disney.list,🎬 流媒体 [自�
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/netflix.list,🎬 流媒体 [自选]
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/emby.list,🎞️ Emby 专用 [自选]
 
-# 7. 苹果、谷歌、微软服务
+# 7. 苹果推送 (APNs 排在 apple.list 之前，支持故障转移自动切换或一键切 DIRECT)
+RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/apns.list,🔔 苹果推送 [自选]
+RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geoip/apns.list,🔔 苹果推送 [自选]
+
+# 8. 苹果、谷歌、微软服务
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/apple.list,🍎 苹果服务 [自选]
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/google.list,🔍 谷歌服务 [自选]
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/microsoft.list,Ⓜ️ 微软服务 [自选]
