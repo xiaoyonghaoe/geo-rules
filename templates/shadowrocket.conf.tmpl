@@ -22,7 +22,7 @@ dns-direct-fallback-proxy = true
 [Proxy Group]
 # 1. 基础节点池（家宽按测速自动连接，配合一个连不上的兜底家宽节点即可在无可用家宽时自动断连）
 🏠 家宽节点 [自动] = url-test, policy-regex-filter=(?i)(家宽|home), url=https://cp.cloudflare.com/generate_204, interval=7200, tolerance=50
-🔄 推送容灾 [自动] = fallback, policy-regex-filter=.*, url=https://cp.cloudflare.com/generate_204, interval=300, timeout=5
+🔄 推送容灾 [自动] = fallback, policy-regex-filter=.*, url=https://cp.cloudflare.com/generate_204, interval=3600, timeout=5
 ⚡ 普通节点 [自选] = select, policy-regex-filter=(?i)^(?!.*(家宽|home)).*$
 🚀 默认代理 [自选] = select, PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选], DIRECT
 
