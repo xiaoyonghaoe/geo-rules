@@ -1,0 +1,5 @@
+# Name: geosite:apns
+# Version: 2026.12.09-0437
+# Count: 2
+DOMAIN-SUFFIX,push-apple.com.akadns.net
+DOMAIN-SUFFIX,push.apple.com
