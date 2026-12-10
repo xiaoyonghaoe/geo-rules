@@ -145,12 +145,6 @@ geosite:
         tag: okx
 
   # ── 国际大厂与通讯 ──
-  - code: apns
-    label: Apple APNs 推送专属域名
-    group: 国际服务
-    sources:
-      - file: custom/geosite/apns.txt
-
   - code: apple
     label: Apple 苹果服务
     group: 国际服务
@@ -189,7 +183,7 @@ geosite:
         tag: cn
       - url: https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
         format: domainset
-    exclude: [ai, youtube, disney, netflix, emby, crypto, binance, okx, apns, google, microsoft, apple, telegram]
+    exclude: [ai, youtube, disney, netflix, emby, crypto, binance, okx, google, microsoft, apple, telegram]
 
   - code: geolocation-!cn
     label: 非中国大陆代理域名（v2fly geolocation-!cn）
@@ -213,12 +207,6 @@ geoip:
     group: 直连
     include: [private]
 
-  - code: apns
-    label: Apple APNs 推送官方 IP 段
-    group: 通讯
-    sources:
-      - file: custom/geoip/apns.txt
-
   - code: telegram
     label: Telegram 电报 IP 段（官方 CIDR + Loyalsoldier + 自定义补充）
     group: 通讯
@@ -235,7 +223,7 @@ geoip:
     sources:
       - url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/cn.txt
         format: cidr
-    exclude: [telegram, apns]
+    exclude: [telegram]
 
 shadowrocket_confs:
   - name: 默认完整配置 (shadowrocket.conf)
