@@ -1,0 +1,5 @@
+# Name: geosite:netbird (DOMAIN-SET)
+# Version: 2026.12.11-1000
+# Count: 2
+.netbird.cloud
+.netbird.io
