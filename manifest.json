@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "version": "2026.12.13-0825",
+  "ref": "r-2026.12.13-0825",
+  "content_sha256": "4fa96f4cdb57fe6525d988e39c5e9180890f6257a0ec4c31a3ac60a2f0a8f23a",
+  "generated_at": "2026-12-13T08:25:19Z",
+  "strict_parity": true,
+  "dat": {
+    "geosite": {
+      "path": "dat/geosite.dat",
+      "sha256": "e2b68f8f35a40b82b0c61b10520673f421260a6e0f819e64083d45d9a223dc7d",
+      "size": 2488144
+    },
+    "geoip": {
+      "path": "dat/geoip.dat",
+      "sha256": "67e943c2c0d7a100a91832e3febe0319d637d782a87812672b6541a8cec4c657",
+      "size": 70461
+    }
+  },
+  "mmdb": {
+    "country": {
+      "path": "mmdb/Country.mmdb",
+      "sha256": "3fd071cc30920739bbdb3fc1a0cd20141d28fa29abc834973db6563f3249c1e5",
+      "size": 133502
+    }
+  },
+  "rules": {
+    "geosite": [
+      {
+        "code": "netbird",
+        "label": "NetBird 虚拟局域网域名",
+        "group": "直连",
+        "count": 2,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/netbird.srs",
+          "sha256": "a48b0088b483981542e5e06aa4ac9bf786e905e457f00be0cb1653669fa96a02",
+          "size": 66
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/netbird.list",
+          "list_sha256": "789c1855dc1abfd1211fafd555d296a77df3652949254d90239d24f21b6cafea",
+          "list_size": 115,
+          "list_count": 2,
+          "domainset_path": "shadowrocket/domainset/netbird.txt",
+          "domainset_sha256": "e1637c98b945b0617d35d19702de1a1a2dc3f306f45addfbeacf3d6160660eb7",
+          "domainset_size": 102,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "lan",
+        "label": "局域网与本地保留域名",
+        "group": "直连",
+        "count": 134,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/lan.srs",
+          "sha256": "78ec23a95a8c6553f2b72789c916faf41488f9bca81d190774ae83801387713c",
+          "size": 708
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/lan.list",
+          "list_sha256": "925c0c2ad804b58f8698e3aacf93c28174cd06abdf30da62124b1b2a26b395b8",
+          "list_size": 4388,
+          "list_count": 134,
+          "domainset_path": "shadowrocket/domainset/lan.txt",
+          "domainset_sha256": "4186ee5e91c3bf675b91ad8807fa9f36bc924030c4f32fadc957b7005bf56dd1",
+          "domainset_size": 2724,
+          "dropped_regex": 1
+        }
+      },
+      {
+        "code": "wechat",
+        "label": "微信服务",
+        "group": "直连",
+        "count": 16,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/wechat.srs",
+          "sha256": "3cd15e267df16fa7be081fe95bbc4106989adbc8ed9389e5ee1dee68b21b700e",
+          "size": 184
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/wechat.list",
+          "list_sha256": "e91b3843118c3dda710e66e9040f147f67e33fab6a1c3e390e5c7c92a515a943",
+          "list_size": 486,
+          "list_count": 16,
+          "domainset_path": "shadowrocket/domainset/wechat.txt",
+          "domainset_sha256": "ba34d8f1761924d5cc03326f743629b5d171cf810eafe6fed06c824dcad7e8a0",
+          "domainset_size": 291,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "tencent",
+        "label": "腾讯服务",
+        "group": "直连",
+        "count": 558,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/tencent.srs",
+          "sha256": "0e3a2c67e520fb1ba26b1e33032d23c7ebb9a3a12d80e77bfd10b1ea49f57e1a",
+          "size": 3752
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/tencent.list",
+          "list_sha256": "4d33556afbbd3c1b9cc1e36acbf2570c79cb3a3fc32b2b2b8146189ab4361a91",
+          "list_size": 15291,
+          "list_count": 558,
+          "domainset_path": "shadowrocket/domainset/tencent.txt",
+          "domainset_sha256": "32bd67e6cc6af818ed6831f6e3ff99e981f33a08023cf90e51d821a3ce576827",
+          "domainset_size": 8050,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "advertising",
+        "label": "广告拦截",
+        "group": "拦截",
+        "count": 911,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/advertising.srs",
+          "sha256": "81109ecc9f6f3cf4ce53e2809f0470d82c548d57f327610efd83683813237a0c",
+          "size": 7335
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/advertising.list",
+          "list_sha256": "f54d2fa5e251d394ebe9b3167af69fb0d2169077920000e744a03445563e8e18",
+          "list_size": 27763,
+          "list_count": 911,
+          "domainset_path": "shadowrocket/domainset/advertising.txt",
+          "domainset_sha256": "bbcd9fc7839f9421eaf29fecf6d6d46d7902fa5d10a4cb55f81f8c5a571d4832",
+          "domainset_size": 16844,
+          "dropped_regex": 1
+        }
+      },
+      {
+        "code": "openai",
+        "label": "OpenAI / ChatGPT",
+        "group": "AI 服务",
+        "count": 28,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/openai.srs",
+          "sha256": "623cfefcd34fcde01b49fd9fae80a7789642659939d77949d360d7eaf573cc34",
+          "size": 459
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/openai.list",
+          "list_sha256": "188a5c95fe0aba798dd328e52ea16461bccc71c85bde262adffa7c30321a7b65",
+          "list_size": 1007,
+          "list_count": 28,
+          "domainset_path": "shadowrocket/domainset/openai.txt",
+          "domainset_sha256": "af977b585bfee07627f7f2db16377e5facb5e97fe38e4576cb5f92a23f0d2bf2",
+          "domainset_size": 709,
+          "dropped_regex": 1
+        }
+      },
+      {
+        "code": "claude",
+        "label": "Claude / Anthropic",
+        "group": "AI 服务",
+        "count": 21,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/claude.srs",
+          "sha256": "75692a78a8ce5a1b0c0058b70e7c115b2a8539a4b145a964db692f2197c86881",
+          "size": 324
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/claude.list",
+          "list_sha256": "4e5a052f2e624aa2977f000ee7dcb7c14094cb308bd11d14411a03a4668ae8b1",
+          "list_size": 689,
+          "list_count": 21,
+          "domainset_path": "shadowrocket/domainset/claude.txt",
+          "domainset_sha256": "6c86cc77470d02c5cc2cecb75d409a445bc96621c3ade487856c73e74de68cb7",
+          "domainset_size": 447,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "gemini",
+        "label": "Google Gemini",
+        "group": "AI 服务",
+        "count": 57,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/gemini.srs",
+          "sha256": "805a63d2d5696bce40f636acc57cb1798ee43b573ef9f858deaeb8aad74b2885",
+          "size": 630
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/gemini.list",
+          "list_sha256": "b1864957396a70acbf1b0a815bc86389bb3a4f6fc4bc6d012b1e0f331416ed26",
+          "list_size": 2121,
+          "list_count": 57,
+          "domainset_path": "shadowrocket/domainset/gemini.txt",
+          "domainset_sha256": "a7d4a2ba505ee2ce314d702033d07bf1c53fbfaad58e957f874bd21e39361294",
+          "domainset_size": 1525,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "copilot",
+        "label": "GitHub Copilot",
+        "group": "AI 服务",
+        "count": 7,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/copilot.srs",
+          "sha256": "c7e3a3b26260fb882b44987dc11f6b9be89afd05eccac83caac57c0746bea436",
+          "size": 233
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/copilot.list",
+          "list_sha256": "4a60448d2ade8a652a53d93a915f1ab0ab67185943198d408c486de675f873e4",
+          "list_size": 389,
+          "list_count": 7,
+          "domainset_path": "shadowrocket/domainset/copilot.txt",
+          "domainset_sha256": "bf02503449b214df4e6d754661d44ee92d3c72a802d6403f315085293186c80d",
+          "domainset_size": 347,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "ai",
+        "label": "AI 服务合集（category-ai-!cn + OpenAI/Claude/Gemini/Copilot）",
+        "group": "AI 服务",
+        "count": 237,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/ai.srs",
+          "sha256": "25f3182bb13f7585dda35426f5c1bb1870e0db978fad08939757721c77b0bbdb",
+          "size": 2293
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/ai.list",
+          "list_sha256": "45c92a89044a80579422ae7e3db1d471256ef24c66dab78025d9ac45425e36d5",
+          "list_size": 7371,
+          "list_count": 237,
+          "domainset_path": "shadowrocket/domainset/ai.txt",
+          "domainset_sha256": "ce1d5f856a3bf3d5b10ab0d4baf8ba2ebec12010329f3adadd368518bfb7e7b2",
+          "domainset_size": 4554,
+          "dropped_regex": 1
+        }
+      },
+      {
+        "code": "youtube",
+        "label": "YouTube",
+        "group": "流媒体",
+        "count": 177,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/youtube.srs",
+          "sha256": "c0536fe1195a661bce0c603686291e36b5465d0f8b046ee562180beeb2eaa20b",
+          "size": 1147
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/youtube.list",
+          "list_sha256": "86288272b51cf046783af18b87415e4148110cb7c7e555457f6853bc3e798d42",
+          "list_size": 4909,
+          "list_count": 177,
+          "domainset_path": "shadowrocket/domainset/youtube.txt",
+          "domainset_sha256": "1258a05776905b648ffe92ea21248d801a6089f04f3f4b15446120a4c9f78279",
+          "domainset_size": 2627,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "disney",
+        "label": "Disney+",
+        "group": "流媒体",
+        "count": 222,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/disney.srs",
+          "sha256": "7fd5d6f70baf5c86c66f2e338b31e53eb922be6a6c67d6db90cf11a9903d1653",
+          "size": 2216
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/disney.list",
+          "list_sha256": "48a39873dd904915edf178c686718f93893df22de110b7b466675fb4f37dd3a9",
+          "list_size": 6792,
+          "list_count": 222,
+          "domainset_path": "shadowrocket/domainset/disney.txt",
+          "domainset_sha256": "fea16996c78ca8dc37d3e5b1e6e726191191f2e57f5a3d4ba50aa8fc3256d965",
+          "domainset_size": 3924,
+          "dropped_regex": 1
+        }
+      },
+      {
+        "code": "netflix",
+        "label": "Netflix",
+        "group": "流媒体",
+        "count": 24,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/netflix.srs",
+          "sha256": "19bf009229f44f9e178d2b22a2583cfea7dfddabc97d6ad174eb11826b9eb339",
+          "size": 249
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/netflix.list",
+          "list_sha256": "df6398a76cdac56f8d931b2dd552cc3176591bce0c098d0a9fbd30391de5dd15",
+          "list_size": 825,
+          "list_count": 24,
+          "domainset_path": "shadowrocket/domainset/netflix.txt",
+          "domainset_sha256": "067c2873e7b694c5e4c74ff95a8049b85a12a8a608fca2ab689dd584b57d85de",
+          "domainset_size": 507,
+          "dropped_regex": 4
+        }
+      },
+      {
+        "code": "emby",
+        "label": "Emby 影视服（v2fly category-emby + Repcz + 自定义补充）",
+        "group": "流媒体",
+        "count": 199,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/emby.srs",
+          "sha256": "1d43177903eeb4514e3a7760841bb59556fbc517e90e4f21d7d7f87b1067e433",
+          "size": 1695
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/emby.list",
+          "list_sha256": "ca52b4c4d16b52f0ae68192e32d1eb6933103802c165e09591381988a8637c05",
+          "list_size": 5394,
+          "list_count": 199,
+          "domainset_path": "shadowrocket/domainset/emby.txt",
+          "domainset_sha256": "50a8c2043f5907bf6803d086dd39170b65c0a353cca89a9ec389f6a8f8f04c76",
+          "domainset_size": 2958,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "crypto",
+        "label": "币圈综合（v2fly category-cryptocurrency + Bybit + 自定义补充）",
+        "group": "币圈",
+        "count": 256,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/crypto.srs",
+          "sha256": "76d25c9cd30ed9174428880f8687a3d9e5fee6d270008aac5d4bf76ee91f7904",
+          "size": 2232
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/crypto.list",
+          "list_sha256": "684e0ff3cef8b77f01140ef0cb5cccebaf57f988548dca7fe6d783d881cf86a4",
+          "list_size": 7073,
+          "list_count": 256,
+          "domainset_path": "shadowrocket/domainset/crypto.txt",
+          "domainset_sha256": "123f7cca15d2e6707046b386977e5a2585a4241ddbaf0e4e80561badafbc884c",
+          "domainset_size": 3806,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "binance",
+        "label": "Binance 币安",
+        "group": "币圈",
+        "count": 45,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/binance.srs",
+          "sha256": "2099a2ebd61666704532514b7cea4dc82d08f5af0c36018394fb7173c7f1d0a2",
+          "size": 488
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/binance.list",
+          "list_sha256": "7dcaf5303f02c3236249425fff159f14078c18d49ced2783b9eca6e45558ceb3",
+          "list_size": 1327,
+          "list_count": 45,
+          "domainset_path": "shadowrocket/domainset/binance.txt",
+          "domainset_sha256": "cdb0a5b3f2b0dbf28900bf2c16ad26483e3c5d2ae94d90a20c33579005e4a37a",
+          "domainset_size": 767,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "okx",
+        "label": "OKX 欧易",
+        "group": "币圈",
+        "count": 10,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/okx.srs",
+          "sha256": "2a533aa9d30e4439af4fb5cbc34d3f9a2eb8e5a954e63351db8886c110d26700",
+          "size": 148
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/okx.list",
+          "list_sha256": "e7f98c479b46554bfa66b363b53f509ca83e1ad10f30f3116a2d9ee637fa0d9f",
+          "list_size": 319,
+          "list_count": 10,
+          "domainset_path": "shadowrocket/domainset/okx.txt",
+          "domainset_sha256": "76c38407805fce3275b2b91280d56baaec1f6a52e983d765f0ba797324c9a669",
+          "domainset_size": 202,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "apple",
+        "label": "Apple 苹果服务",
+        "group": "国际服务",
+        "count": 1426,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/apple.srs",
+          "sha256": "f502e59d1b3d526987c9ab5f97ef4d5e678b173f10299b9abc99c14bf03038f1",
+          "size": 13130
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/apple.list",
+          "list_sha256": "c69cb5cdcd33ede9d4cd88f790a455582c193ed5b763551a095dbb122fe19c44",
+          "list_size": 45707,
+          "list_count": 1426,
+          "domainset_path": "shadowrocket/domainset/apple.txt",
+          "domainset_sha256": "e9eed8addf12af4013b7fd250d107eb81b1f32223f1b291d409f3409f5adda11",
+          "domainset_size": 27248,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "google",
+        "label": "Google 谷歌服务",
+        "group": "国际服务",
+        "count": 848,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/google.srs",
+          "sha256": "81b72a7a831f2dfbade639011d568c421be879c1bb9f66191b1cc1e99abf4e77",
+          "size": 6209
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/google.list",
+          "list_sha256": "a289b3135e5135ea6dc1886794c5e3a938d056083fd0527311373c50bed306a4",
+          "list_size": 23272,
+          "list_count": 848,
+          "domainset_path": "shadowrocket/domainset/google.txt",
+          "domainset_sha256": "e9743efaf1205152ab0be635ac05f536c24b7888c9ead4db713a27cf322f365d",
+          "domainset_size": 12356,
+          "dropped_regex": 2
+        }
+      },
+      {
+        "code": "microsoft",
+        "label": "Microsoft 微软服务",
+        "group": "国际服务",
+        "count": 641,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/microsoft.srs",
+          "sha256": "70b87c4e7c590eb73316df7869b443f5d58c735e542dad58b8a11f40645f0a82",
+          "size": 6019
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/microsoft.list",
+          "list_sha256": "c5624533d66092204a7b0741fd31727c09cc1898dc484e3eac05e0171b2b0b61",
+          "list_size": 19559,
+          "list_count": 641,
+          "domainset_path": "shadowrocket/domainset/microsoft.txt",
+          "domainset_sha256": "a8261bd2b6e829d141ff9e6979c976098bdaa8801790555901c89f44c92b9645",
+          "domainset_size": 11341,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "telegram",
+        "label": "Telegram 电报域名",
+        "group": "通讯",
+        "count": 21,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/telegram.srs",
+          "sha256": "30cd392b1d79b0569af077874b36c6892bf13a94dce0d8e4410c3b1976d62ea2",
+          "size": 248
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/telegram.list",
+          "list_sha256": "7cfdc000814a87f680a0b460774dec3fb6cfbc3702996393db953f78f979df9e",
+          "list_size": 610,
+          "list_count": 21,
+          "domainset_path": "shadowrocket/domainset/telegram.txt",
+          "domainset_sha256": "19f4d2a6ae1330626a1dd2e1e843836a58bf19068ff895cc6c01c3c9de456353",
+          "domainset_size": 350,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "cn",
+        "label": "中国大陆直连域名（v2fly cn + Loyalsoldier direct-list）",
+        "group": "直连",
+        "count": 108292,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/cn.srs",
+          "sha256": "d0e27326e1b2cdc112a3e422b19943f96d34d4831dda7ba7abc36391b1f22c64",
+          "size": 425380
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/cn.list",
+          "list_sha256": "739e864e067a886f661948546a73ee88560ca2b39c0676de93e132296b2a1191",
+          "list_size": 2876447,
+          "list_count": 108292,
+          "domainset_path": "shadowrocket/domainset/cn.txt",
+          "domainset_sha256": "b70ffeb762a6bb92e9c0005b37619f54539c68e510b3fab736dac2a70048cd8c",
+          "domainset_size": 1468915,
+          "dropped_regex": 3
+        }
+      },
+      {
+        "code": "geolocation-!cn",
+        "label": "非中国大陆代理域名（v2fly geolocation-!cn）",
+        "group": "代理",
+        "count": 23526,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geosite/geolocation-!cn.srs",
+          "sha256": "40efa6b56b8fd2f138cf98ab0fedebfbc1e02f783c357c454148abe022c270fc",
+          "size": 142982
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geosite/geolocation-!cn.list",
+          "list_sha256": "6a383ae1346b8af9084da8c25250d1d056e8c95c25e997462bb3344b11ef6676",
+          "list_size": 673037,
+          "list_count": 23526,
+          "domainset_path": "shadowrocket/domainset/geolocation-!cn.txt",
+          "domainset_sha256": "8e93fff9fe5fbe2bfb7f90e19f95d84aed590060c709937ba3f67976d55c9b3f",
+          "domainset_size": 367899,
+          "dropped_regex": 156
+        }
+      }
+    ],
+    "geoip": [
+      {
+        "code": "private",
+        "label": "局域网 / 私有保留 IP（含 NetBird）",
+        "group": "直连",
+        "count": 17,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geoip/private.srs",
+          "sha256": "84043e8a84802dfe5b0540af35e265b929e469ed5d1e25ed5951a8bf949b96ff",
+          "size": 138
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geoip/private.list",
+          "list_sha256": "1871a24111ec8fb7668344ab63709a04f1b4e784cdc5fed78654af4550109692",
+          "list_size": 598,
+          "list_count": 17,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "lan",
+        "label": "局域网 IP（含私有保留段与 NetBird）",
+        "group": "直连",
+        "count": 17,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geoip/lan.srs",
+          "sha256": "84043e8a84802dfe5b0540af35e265b929e469ed5d1e25ed5951a8bf949b96ff",
+          "size": 138
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geoip/lan.list",
+          "list_sha256": "87830234e329735f878590bd03d5176e9541cf7fca3578ea05ad18fa361131d8",
+          "list_size": 594,
+          "list_count": 17,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "telegram",
+        "label": "Telegram 电报 IP 段（官方 CIDR + Loyalsoldier + 自定义补充）",
+        "group": "通讯",
+        "count": 12,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geoip/telegram.srs",
+          "sha256": "c5ae208004b0752baee307348ef820b9fe9e8aa3a14556f54af68791b6d4030b",
+          "size": 127
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geoip/telegram.list",
+          "list_sha256": "33492d0e049b991f83f155b631c3834a508f96ea969fe3c9a807b82af1a238b4",
+          "list_size": 487,
+          "list_count": 12,
+          "dropped_regex": 0
+        }
+      },
+      {
+        "code": "cn",
+        "label": "中国大陆 IP（IPv4 + IPv6 聚合）",
+        "group": "直连",
+        "count": 5431,
+        "in_dat": true,
+        "srs": {
+          "path": "srs/geoip/cn.srs",
+          "sha256": "bc87477b2bff54b601ece2689569d266bdcec15e27794169c3d758343784565b",
+          "size": 20123
+        },
+        "shadowrocket": {
+          "list_path": "shadowrocket/geoip/cn.list",
+          "list_sha256": "182aca1c2a7e48e666dfc787a35fea39b3fa85dcb6103f4e3ea330a484f0bbc7",
+          "list_size": 191795,
+          "list_count": 5431,
+          "dropped_regex": 0
+        }
+      }
+    ]
+  },
+  "shadowrocket_confs": [
+    {
+      "name": "默认完整配置 (shadowrocket.conf)",
+      "path": "shadowrocket/conf/shadowrocket.conf",
+      "sha256": "2a814cd137573735eddda7e4d97bc06ff94c0589c7cdc5d0edbf9fa3f7d7590b",
+      "size": 6902
+    }
+  ]
+}
