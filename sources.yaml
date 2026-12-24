@@ -166,6 +166,13 @@ geosite:
       - format: dlc-dat
         tag: microsoft
 
+  - code: meta
+    label: Meta 服务（Facebook / Instagram / WhatsApp / Threads / Meta AI / Oculus）
+    group: 国际服务
+    sources:
+      - format: dlc-dat
+        tag: meta
+
   - code: telegram
     label: Telegram 电报域名
     group: 通讯
@@ -183,7 +190,7 @@ geosite:
         tag: cn
       - url: https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/direct.txt
         format: domainset
-    exclude: [ai, youtube, disney, netflix, emby, crypto, binance, okx, google, microsoft, apple, telegram]
+    exclude: [ai, youtube, disney, netflix, emby, crypto, binance, okx, google, microsoft, apple, meta, telegram]
 
   - code: geolocation-!cn
     label: 非中国大陆代理域名（v2fly geolocation-!cn）
@@ -217,13 +224,20 @@ geoip:
         format: cidr
       - file: custom/geoip/telegram-extra.txt
 
+  - code: meta
+    label: Meta / Facebook IP 段（Loyalsoldier facebook CIDR）
+    group: 国际服务
+    sources:
+      - url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/facebook.txt
+        format: cidr
+
   - code: cn
     label: 中国大陆 IP（IPv4 + IPv6 聚合）
     group: 直连
     sources:
       - url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/cn.txt
         format: cidr
-    exclude: [telegram]
+    exclude: [telegram, meta]
 
 shadowrocket_confs:
   - name: 默认完整配置 (shadowrocket.conf)

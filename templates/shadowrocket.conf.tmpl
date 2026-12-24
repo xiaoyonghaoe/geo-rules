@@ -34,6 +34,7 @@ dns-direct-fallback-proxy = true
 Ⓜ️ 微软服务 [自选] = select, 🚀 默认代理 [自选], PROXY, DIRECT, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选]
 🍎 苹果服务 [自选] = select, DIRECT, 🚀 默认代理 [自选], PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选]
 🔍 谷歌服务 [自选] = select, 🚀 默认代理 [自选], PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选], DIRECT
+🌐 Meta 服务 [自选] = select, 🚀 默认代理 [自选], PROXY, 🏠 家宽节点 [自动], ⚡ 普通节点 [自选], DIRECT
 💰 币圈专用 [自选] = select, policy-regex-filter=(?i)^(?!.*(🇺🇸|美国|美区|美西|美东|洛杉矶|硅谷|圣何塞|西雅图|纽约|芝加哥|凤凰城|达拉斯|United States|America|(?<![a-z])usa?(?![a-z]))).*$
 🛑 广告拦截 [系统] = select, REJECT, DIRECT
 
@@ -63,10 +64,12 @@ RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/disney.list,🎬 流媒体 [自�
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/netflix.list,🎬 流媒体 [自选]
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/emby.list,🎞️ Emby 专用 [自选]
 
-# 7. 苹果、谷歌、微软服务
+# 7. 苹果、谷歌、微软、Meta 服务
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/apple.list,🍎 苹果服务 [自选]
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/google.list,🔍 谷歌服务 [自选]
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/microsoft.list,Ⓜ️ 微软服务 [自选]
+RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/meta.list,🌐 Meta 服务 [自选]
+RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geoip/meta.list,🌐 Meta 服务 [自选]
 
 # 8. Telegram 电报专用（域名 + IP 段同源）
 RULE-SET,{{RULE_BASE_URL}}/shadowrocket/geosite/telegram.list,💬 电报专用 [自选]
